@@ -4,13 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="dark light">
-<meta name="description" content="루트탭(LootTap) — 2027-01-01 기준 교차 검증한 유명 게임 리딤코드·보상·국내 무료 경품을 모은 무료 코드·보상 보드">
-<title>루트탭 (LootTap) — 유명 게임 무료 코드·보상·경품</title>
+<meta name="description" content="루트탭(LootTap) — 2027-01-01 기준 교차 검증한 유명 게임 리딤코드와 PC·콘솔 보상을 모은 무료 코드·보상 보드">
+<title>루트탭 (LootTap) — 유명 게임 무료 코드·보상</title>
 <!--
-  루트탭 (LootTap) v2
+  루트탭 (LootTap) v3
   · 데이터: data/items.json (자동 갱신 파이프라인 scripts/update_codes.py + GitHub Actions가 매일 갱신)
   · 이 파일은 fetch('./data/items.json')로 최신 데이터를 읽고, 실패하면 아래 FALLBACK_ITEMS를 씁니다.
   · 모든 항목은 2027-01-01 기준 공식 공지·교차 검증 목록에서 확인된 것만 들어 있고, 개인정보는 없습니다.
+  · 게임 코드·PC/콘솔 보상 전용 — 카테고리 "prize" 항목은 데이터·fallback·필터에서 모두 제외합니다.
 -->
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
@@ -185,8 +186,38 @@ a { color: inherit; }
   .hero-sub { font-size: 15px; }
 }
 
-/* ---------- 검색·필터 ---------- */
+/* ---------- 공통 카드 ---------- */
 .card { background: var(--card); border-radius: 20px; padding: 16px; min-width: 0; border: 1px solid var(--line); }
+
+/* ---------- 오늘·곧 마감 스트립 ---------- */
+.urgent { padding: 12px 12px 8px; display: grid; gap: 8px; overflow: hidden; }
+.urgent-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 2px 4px 0; }
+.urgent-title { margin: 0; display: inline-flex; align-items: center; gap: 7px; font-size: 14.5px; font-weight: 800; letter-spacing: -.02em; }
+.urgent-title .icon { color: var(--red); }
+.urgent-note { font-size: 12px; font-weight: 600; color: var(--quiet); white-space: nowrap; }
+.urgent-row { display: flex; gap: 10px; overflow-x: auto; padding: 2px 2px 8px; min-width: 0; max-width: 100%; scroll-snap-type: x proximity; -webkit-overflow-scrolling: touch; scrollbar-width: thin; }
+.ucard { flex: 0 0 auto; width: 208px; scroll-snap-align: start; background: var(--card-2); border: 1px solid var(--line); border-radius: 16px; padding: 10px; display: grid; gap: 7px; min-width: 0; }
+.ucard-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; min-width: 0; }
+.u-game { display: inline-flex; align-items: center; gap: 6px; min-width: 0; font-size: 12px; font-weight: 700; color: var(--quiet); }
+.u-gname { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ucode {
+  display: block; background: var(--fill); border-radius: 10px; padding: 6px 8px;
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 13.5px; font-weight: 800; letter-spacing: 0; color: var(--text);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; user-select: all; -webkit-user-select: all;
+  font-feature-settings: "zero" 0, "ss01" 0;
+}
+.u-reward { margin: 0; font-size: 12px; line-height: 1.4; color: var(--quiet); display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
+.u-copy {
+  display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+  min-height: 38px; padding: 0 10px; border: 0; border-radius: 10px;
+  background: var(--key); color: var(--on-key); font-size: 13px; font-weight: 800;
+  transition: transform .12s ease-out, background-color .15s ease-out;
+}
+.u-copy:active { transform: scale(.96); }
+.ucard.done { opacity: .58; }
+
+/* ---------- 검색·필터 ---------- */
 .controls { display: grid; gap: 12px; }
 .search-box { position: relative; }
 .search-box .search-ic { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--faint); pointer-events: none; }
@@ -218,17 +249,40 @@ a { color: inherit; }
 .chip[aria-pressed="true"] .dot { box-shadow: 0 0 0 2px rgba(255, 255, 255, .6); }
 .chip .icon { width: 15px; height: 15px; }
 
-.toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; justify-content: space-between; }
-.game-select-wrap { position: relative; display: inline-flex; align-items: center; min-width: 0; max-width: 100%; }
-.game-select-wrap .icon { position: absolute; left: 12px; color: var(--quiet); pointer-events: none; }
-.game-select-wrap .chev { left: auto; right: 10px; }
-.game-select {
-  appearance: none; -webkit-appearance: none;
-  min-height: 44px; max-width: 210px; width: 100%;
-  padding: 0 32px 0 36px; border: 0; border-radius: 999px;
-  background: var(--fill); color: var(--text); font-size: 13.5px; font-weight: 600;
-  text-overflow: ellipsis; white-space: nowrap; overflow: hidden;
+/* 게임별 가로 스크롤 칩 바 + ★ 즐겨찾기 */
+.chips-scroll {
+  display: flex; gap: 8px; overflow-x: auto; min-width: 0; max-width: 100%;
+  padding: 2px 2px 6px; -webkit-overflow-scrolling: touch; scrollbar-width: none;
 }
+.chips-scroll::-webkit-scrollbar { display: none; }
+.gchip-wrap { position: relative; display: inline-flex; flex: none; }
+.gchip {
+  flex: none; display: inline-flex; align-items: center; gap: 7px; min-height: 44px; padding: 0 13px;
+  border: 0; border-radius: 999px; background: var(--fill); color: var(--text);
+  font-size: 13.5px; font-weight: 700; white-space: nowrap;
+  transition: transform .12s ease-out, background-color .15s ease-out, color .15s ease-out;
+}
+.gchip:active { transform: scale(.97); }
+.gchip.has-star { padding-right: 36px; }
+.gchip .cnt { font-size: 12px; font-weight: 700; color: var(--quiet); }
+.gchip .icon { width: 15px; height: 15px; }
+.gchip[aria-pressed="true"] { background: var(--key); color: var(--on-key); }
+.gchip[aria-pressed="true"] .cnt { color: rgba(255, 255, 255, .88); }
+.chip-star {
+  position: absolute; right: 3px; top: 50%; transform: translateY(-50%);
+  width: 28px; height: 38px; padding: 0; border: 0; border-radius: 999px;
+  background: transparent; color: var(--faint);
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.chip-star .icon { width: 15px; height: 15px; }
+.chip-star[aria-pressed="true"] { color: #F59E0B; }
+.chip-star[aria-pressed="true"] .icon { fill: currentColor; }
+.gchip[aria-pressed="true"] ~ .chip-star { color: rgba(255, 255, 255, .82); }
+.gchip[aria-pressed="true"] ~ .chip-star[aria-pressed="true"] { color: #FFE08A; }
+.chip-hint { margin: -2px 0 0; display: flex; align-items: center; gap: 5px; padding: 0 2px; font-size: 11.5px; line-height: 1.4; color: var(--faint); }
+.chip-hint .icon { width: 12px; height: 12px; color: #F59E0B; fill: currentColor; }
+
+.toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; justify-content: space-between; min-width: 0; }
 .seg { display: inline-flex; background: var(--fill); border-radius: 999px; padding: 3px; gap: 2px; min-width: 0; }
 .seg-btn {
   min-height: 44px; padding: 0 12px; border: 0; border-radius: 999px;
@@ -245,12 +299,18 @@ a { color: inherit; }
   background: var(--card); border: 1px solid var(--line); border-radius: 20px; overflow: hidden; min-width: 0;
 }
 .group > summary {
-  list-style: none; cursor: pointer; display: flex; align-items: center; gap: 10px;
-  padding: 14px 16px; min-height: 56px; user-select: none;
+  list-style: none; cursor: pointer; display: flex; align-items: center; gap: 9px;
+  padding: 12px 14px; min-height: 58px; user-select: none; min-width: 0;
 }
 .group > summary::-webkit-details-marker { display: none; }
 .group > summary:focus-visible { outline: 2px solid var(--key); outline-offset: -2px; border-radius: 20px; }
-.g-dot { width: 11px; height: 11px; border-radius: 50%; flex: none; }
+.gavatar {
+  display: inline-flex; align-items: center; justify-content: center; flex: none;
+  width: 26px; height: 26px; border-radius: 9px;
+  font-size: 10.5px; font-weight: 800; letter-spacing: -.03em; line-height: 1; white-space: nowrap;
+}
+.gavatar.lg { width: 32px; height: 32px; border-radius: 11px; font-size: 11.5px; }
+.gavatar.sm { width: 22px; height: 22px; border-radius: 8px; font-size: 9.5px; }
 .g-name { font-size: 16px; font-weight: 800; letter-spacing: -.02em; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .g-badge {
   display: inline-flex; align-items: center; padding: 4px 9px; border-radius: 999px;
@@ -260,20 +320,41 @@ a { color: inherit; }
 .g-badge.soon { background: var(--red-bg); color: var(--red); }
 .g-chev { width: 18px; height: 18px; color: var(--quiet); transition: transform .15s ease-out; flex: none; }
 .group[open] > summary .g-chev { transform: rotate(180deg); }
+.fav-btn {
+  flex: none; width: 36px; height: 36px; padding: 0; border: 0; border-radius: 50%;
+  background: var(--fill); color: var(--faint); display: inline-flex; align-items: center; justify-content: center;
+  transition: transform .12s ease-out, background-color .15s ease-out, color .15s ease-out;
+}
+.fav-btn:active { transform: scale(.94); }
+.fav-btn .icon { width: 17px; height: 17px; }
+.fav-btn[aria-pressed="true"] { color: #F59E0B; background: var(--amber-bg); }
+.fav-btn[aria-pressed="true"] .icon { fill: currentColor; }
 .g-preview { margin-left: auto; font-size: 12px; color: var(--faint); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 38vw; }
-@media (max-width: 520px) { .g-preview { display: none; } }
+@media (max-width: 560px) {
+  .g-preview { display: none; }
+  .fav-btn { margin-left: auto; }
+}
+.howto { margin: 0 12px 10px; border-radius: 12px; background: var(--fill); color: var(--quiet); min-width: 0; }
+.howto > summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 6px; padding: 8px 11px; min-height: 40px; font-size: 12.5px; font-weight: 700; }
+.howto > summary::-webkit-details-marker { display: none; }
+.howto > summary .icon { width: 14px; height: 14px; }
+.howto > summary .h-chev { margin-left: auto; transition: transform .15s ease-out; }
+.howto[open] > summary .h-chev { transform: rotate(180deg); }
+.howto p { margin: 0; padding: 0 12px 11px; font-size: 12.5px; line-height: 1.55; }
+@media (min-width: 780px) { .howto { margin: 0 14px 12px; } }
+
 .cards { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; padding: 0 12px 12px; }
 @media (min-width: 780px) { .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; padding: 0 14px 14px; } }
 @media (min-width: 1180px) { .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 
-/* ---------- 카드 ---------- */
+/* ---------- 카드 (슬림 v3) ---------- */
 .item {
-  background: var(--card-2); border: 1px solid var(--line); border-radius: 18px; padding: 14px;
-  display: flex; flex-direction: column; gap: 9px; min-width: 0;
+  background: var(--card-2); border: 1px solid var(--line); border-radius: 18px; padding: 12px 13px;
+  display: flex; flex-direction: column; gap: 8px; min-width: 0;
 }
-.item-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-.cat { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; color: var(--quiet); min-width: 0; white-space: nowrap; }
-.cat .dot { width: 8px; height: 8px; border-radius: 50%; flex: none; }
+.item-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-width: 0; }
+.item-top-r { display: inline-flex; align-items: center; gap: 6px; flex: none; }
+.cat { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; color: var(--quiet); min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .badge {
   display: inline-flex; align-items: center; padding: 4px 9px; border-radius: 999px;
   font-size: 12px; font-weight: 800; letter-spacing: -.01em; white-space: nowrap; flex: none;
@@ -282,55 +363,65 @@ a { color: inherit; }
 .badge.soon { background: var(--amber-bg); color: var(--amber); }
 .badge.calm, .badge.recur { background: var(--key-tint); color: var(--key-tint-text); }
 .badge.expired, .badge.nodate { background: var(--fill); color: var(--quiet); }
-.item-title { margin: 0; font-size: 16.5px; line-height: 1.32; font-weight: 700; letter-spacing: -.02em; text-wrap: balance; }
-.item-desc { margin: 0; font-size: 13.5px; line-height: 1.5; color: var(--quiet); }
+.item-title { margin: 0; font-size: 16px; line-height: 1.32; font-weight: 700; letter-spacing: -.02em; text-wrap: balance; }
+.item-desc { margin: 0; font-size: 13px; line-height: 1.45; color: var(--quiet); display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
 .item-desc .host { color: var(--text); font-weight: 600; }
 .reward {
   margin: 0; display: flex; gap: 8px; align-items: flex-start; background: var(--fill);
-  border-radius: 12px; padding: 9px 11px; font-size: 13px; line-height: 1.45;
+  border-radius: 12px; padding: 8px 10px; font-size: 13px; line-height: 1.45;
 }
 .reward-k { flex: none; font-size: 11.5px; font-weight: 800; color: var(--key-tint-text); margin-top: 1px; }
 .reward > span:last-child { min-width: 0; }
-.code-row { display: flex; align-items: center; gap: 8px; background: var(--fill); border-radius: 14px; padding: 7px 7px 7px 11px; min-width: 0; }
-.code-label { font-size: 11px; font-weight: 800; color: var(--quiet); flex: none; letter-spacing: -.01em; }
+.code-block { display: grid; gap: 8px; background: var(--fill); border-radius: 14px; padding: 8px; min-width: 0; }
 .code {
+  display: block; padding: 1px 5px 0;
   font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  font-size: 16px; font-weight: 800; letter-spacing: 0; color: var(--text); flex: 1; min-width: 0;
+  font-size: 16.5px; font-weight: 800; letter-spacing: 0; color: var(--text); min-width: 0;
   overflow: hidden; text-overflow: ellipsis; white-space: nowrap; user-select: all; -webkit-user-select: all;
   font-feature-settings: "zero" 0, "ss01" 0;
 }
+.code-btns { display: flex; gap: 6px; min-width: 0; }
 .copy-btn {
-  flex: none; display: inline-flex; align-items: center; justify-content: center; gap: 5px;
-  min-height: 42px; min-width: 62px; padding: 0 12px; border: 0; border-radius: 11px;
+  flex: 1 1 0; min-width: 0; display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+  min-height: 40px; padding: 0 10px; border: 0; border-radius: 11px;
   background: var(--key); color: var(--on-key); font-size: 13px; font-weight: 800;
   transition: transform .12s ease-out, background-color .15s ease-out;
 }
 .copy-btn:active { transform: scale(.96); }
 .copy-btn.copied { background: var(--green-fill); color: #FFFFFF; }
-.item-note { margin: 0; font-size: 12.5px; line-height: 1.45; color: var(--quiet); }
+.enter-btn {
+  flex: 1 1 0; min-width: 0; display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+  min-height: 40px; padding: 0 10px; border-radius: 11px;
+  border: 1px solid var(--line); background: var(--card); color: var(--text);
+  font-size: 13px; font-weight: 800; text-decoration: none;
+  transition: transform .12s ease-out, background-color .15s ease-out;
+}
+.enter-btn:active { transform: scale(.96); }
+.item-note { margin: 0; font-size: 12px; line-height: 1.45; color: var(--quiet); }
 .item-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 9px; font-size: 11.5px; color: var(--quiet); margin-top: auto; padding-top: 2px; }
 .verified-tag { display: inline-flex; align-items: center; gap: 4px; padding: 3px 8px; border-radius: 999px; background: var(--green-bg); color: var(--green); font-weight: 800; font-size: 11px; }
 .src-link { display: inline-flex; align-items: center; gap: 3px; color: var(--faint); text-decoration: none; font-weight: 600; }
 .src-link:hover { color: var(--text); }
 .actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .open-btn {
-  display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; padding: 0 13px;
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 40px; padding: 0 13px;
   border-radius: 999px; background: var(--fill); color: var(--text); font-size: 13px; font-weight: 700; text-decoration: none;
   transition: transform .12s ease-out, background-color .15s ease-out;
 }
 .open-btn:active { transform: scale(.97); }
 .claim-btn {
-  margin-left: auto; display: inline-flex; align-items: center; gap: 7px; min-height: 44px; padding: 0 13px;
-  border: 0; border-radius: 999px; background: var(--fill); color: var(--text); font-size: 13px; font-weight: 700;
+  display: inline-flex; align-items: center; gap: 5px; min-height: 36px; padding: 0 10px;
+  border: 0; border-radius: 999px; background: var(--fill); color: var(--text); font-size: 12.5px; font-weight: 700;
   transition: transform .12s ease-out, background-color .15s ease-out, color .15s ease-out;
 }
-.claim-btn:active { transform: scale(.97); }
-.claim-btn .box { width: 18px; height: 18px; border-radius: 6px; border: 1.5px solid var(--quiet); flex: none; display: inline-flex; align-items: center; justify-content: center; transition: background-color .15s ease-out, border-color .15s ease-out; }
-.claim-btn .box .icon { width: 13px; height: 13px; color: #FFFFFF; opacity: 0; stroke-width: 3; }
+.claim-btn:active { transform: scale(.96); }
+.claim-btn .box { width: 16px; height: 16px; border-radius: 5px; border: 1.5px solid var(--quiet); flex: none; display: inline-flex; align-items: center; justify-content: center; transition: background-color .15s ease-out, border-color .15s ease-out; }
+.claim-btn .box .icon { width: 12px; height: 12px; color: #FFFFFF; opacity: 0; stroke-width: 3; }
 .claim-btn.on { background: var(--green-bg); color: var(--green); }
 .claim-btn.on .box { background: var(--green-fill); border-color: var(--green-fill); }
 .claim-btn.on .box .icon { opacity: 1; }
-.item.done .item-title { color: var(--quiet); }
+.item.done { opacity: .6; }
+.item.done .item-title { color: var(--quiet); text-decoration: line-through; text-decoration-thickness: 1.5px; }
 .item.expired .item-title { color: var(--quiet); }
 .item.expired .badge.expired { color: var(--red); background: var(--red-bg); }
 
@@ -344,12 +435,16 @@ a { color: inherit; }
 .foot p { margin: 0; }
 .toast {
   position: fixed; left: 50%; bottom: calc(22px + env(safe-area-inset-bottom)); transform: translate(-50%, 12px);
-  display: inline-flex; align-items: center; gap: 7px;
+  display: inline-flex; align-items: center; gap: 8px;
   background: var(--toast-bg); color: var(--toast-text); padding: 11px 16px; border-radius: 999px;
   font-size: 13.5px; font-weight: 600; box-shadow: var(--shadow); opacity: 0; pointer-events: none;
   transition: opacity .18s ease-out, transform .18s ease-out; z-index: 50; max-width: calc(100vw - 32px); text-align: center;
 }
-.toast.show { opacity: 1; transform: translate(-50%, 0); }
+.toast.show { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; }
+.toast-undo {
+  flex: none; border: 0; background: transparent; color: inherit; font-size: 13px; font-weight: 800;
+  text-decoration: underline; text-underline-offset: 2px; padding: 6px 2px; margin: -6px -2px; min-height: 36px;
+}
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 </style>
 </head>
@@ -366,8 +461,10 @@ a { color: inherit; }
   <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
   <symbol id="i-gamepad" viewBox="0 0 24 24"><line x1="6" x2="10" y1="11" y2="11"/><line x1="8" x2="8" y1="9" y2="13"/><line x1="15" x2="15.01" y1="12" y2="12"/><line x1="18" x2="18.01" y1="10" y2="10"/><path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258-.007-.05-.011-.1-.017-.151A4 4 0 0 0 17.32 5z"/></symbol>
   <symbol id="i-monitor" viewBox="0 0 24 24"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></symbol>
-  <symbol id="i-gift" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5"/></symbol>
   <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></symbol>
+  <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></symbol>
 </svg>
 
 <div class="app">
@@ -385,7 +482,7 @@ a { color: inherit; }
     </div>
     <div class="hero-lead">
       <h1 class="hero-title">루트탭 (LootTap)</h1>
-      <p class="hero-sub">공식 공지와 당일 검증 목록에서 교차 확인한 유명 게임 리딤코드·보상·경품만 모았어요. 복사하고 수령 체크하세요.</p>
+      <p class="hero-sub">공식 공지와 당일 검증 목록에서 교차 확인한 유명 게임 리딤코드와 PC·콘솔 보상만 모았어요. 복사하고 수령 체크하세요.</p>
     </div>
     <div class="kpis" id="stats">
       <div class="kpi">
@@ -414,6 +511,14 @@ a { color: inherit; }
     </div>
   </header>
 
+  <section class="card urgent" id="urgentStrip" aria-label="오늘·곧 마감" hidden>
+    <div class="urgent-head">
+      <h2 class="urgent-title"><svg class="icon sm" aria-hidden="true"><use href="#i-clock"></use></svg>오늘 · 곧 마감</h2>
+      <span class="urgent-note" id="urgentCount"></span>
+    </div>
+    <div class="urgent-row" id="urgentRow"></div>
+  </section>
+
   <section class="card controls" aria-label="검색과 필터">
     <div class="search-box">
       <svg class="icon search-ic" aria-hidden="true"><use href="#i-search"></use></svg>
@@ -421,12 +526,9 @@ a { color: inherit; }
       <button type="button" class="clear-btn" id="clearBtn" hidden>지우기</button>
     </div>
     <div class="chips" id="catChips" role="group" aria-label="카테고리 필터"></div>
+    <div class="chips-scroll" id="gameChips" role="group" aria-label="게임별 필터"></div>
+    <p class="chip-hint"><svg class="icon" aria-hidden="true"><use href="#i-star"></use></svg>게임 옆 ★ 를 누르면 즐겨찾기한 게임이 맨 앞에 고정돼요.</p>
     <div class="toolbar">
-      <div class="game-select-wrap">
-        <svg class="icon sm" aria-hidden="true"><use href="#i-gamepad"></use></svg>
-        <select class="game-select" id="gameSelect" aria-label="게임별 필터"></select>
-        <svg class="icon sm chev" aria-hidden="true"><use href="#i-chevron-down"></use></svg>
-      </div>
       <div class="seg" id="viewSeg" role="group" aria-label="수령 상태 보기">
         <button type="button" class="seg-btn" data-view="all" aria-pressed="true">전체</button>
         <button type="button" class="seg-btn" data-view="hide" aria-pressed="false">완료 숨기기</button>
@@ -446,17 +548,17 @@ a { color: inherit; }
   </div>
 
   <footer class="foot">
-    <p id="footNote">루트탭 (LootTap) — 교차 검증된 무료 게임 코드·보상·경품 모음 · 개인정보 없음</p>
+    <p id="footNote">루트탭 (LootTap) — 교차 검증된 무료 게임 코드·보상 모음 · 개인정보 없음</p>
   </footer>
 </div>
 
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"><span id="toastMsg"></span><button type="button" class="toast-undo" id="toastUndo" hidden>되돌리기</button></div>
 
 <script>
 /* ============================================================
    0) 데이터 — data/items.json을 불러오고 실패하면 내장 fallback 사용
    ============================================================ */
-const FALLBACK_META = {"siteName": "루트탭 (LootTap)", "schemaVersion": 1, "updatedAt": "2027-01-01T16:40:00+09:00", "checkedDate": "2027-01-01", "mode": "rules", "generator": "scripts/update_codes.py", "count": 68, "codeCount": 53, "games": ["afkjourney", "baseballgo", "brawlstars", "butcherhero", "clashroyale", "cookierun-kingdom", "eversoul", "genshin", "nikke", "roblox", "starrail", "valorant", "wuwa", "zzz"]};
+const FALLBACK_META = {"siteName": "루트탭 (LootTap)", "schemaVersion": 1, "updatedAt": "2027-01-01T16:56:40+09:00", "checkedDate": "2027-01-01", "mode": "rules", "generator": "scripts/update_codes.py", "count": 63, "codeCount": 53, "games": ["afkjourney", "baseballgo", "brawlstars", "butcherhero", "clashroyale", "cookierun-kingdom", "eversoul", "genshin", "nikke", "roblox", "starrail", "valorant", "wuwa", "zzz"]};
 const FALLBACK_ITEMS = [
 {"id":"bs-brawli-day","game":"brawlstars","gameName":"브롤스타즈","category":"gamecode","cat":"brawlstars","title":"브롤리데이 핀","desc":"QR·공식 보상 링크로 받는 브롤리데이 한정 핀","host":null,"prize":null,"reward":"브롤리데이 한정 핀","code":null,"codeLabel":null,"url":null,"urlLabel":null,"deadline":null,"expires":null,"dday":null,"deadlineNote":"종료일 미발표","recurring":null,"status":"active","note":null,"sourceUrl":null,"verifiedAt":"2027-01-01","verifiedDate":"2027-01-01","checked":"2027-01-01","tags":["brawlstars","gamecode","legacy"]},
 {"id":"bs-season57-gems","game":"brawlstars","gameName":"브롤스타즈","category":"gamecode","cat":"brawlstars","title":"시즌 57 무료 보석 10개","desc":"슈퍼셀 스토어에 로그인하면 받는 시즌 무료 보상","host":null,"prize":null,"reward":"보석 10개","code":null,"codeLabel":null,"url":"https://store.supercell.com","urlLabel":"슈퍼셀 스토어","deadline":"2027-01-07","expires":"2027-01-07","dday":null,"deadlineNote":null,"recurring":null,"status":"active","note":null,"sourceUrl":"https://store.supercell.com","verifiedAt":"2027-01-01","verifiedDate":"2027-01-01","checked":"2027-01-01","tags":["brawlstars","gamecode","legacy"]},
@@ -470,11 +572,6 @@ const FALLBACK_ITEMS = [
 {"id":"val-shard-exchange","game":"valorant","gameName":"발로란트","category":"pcconsole","cat":"valorant","title":"VAL조각 교환소","desc":"확정 보상·마우스패드 등 남은 VAL조각 모두 교환 — 시즌 최종 마감","host":null,"prize":null,"reward":"VAL조각 확정 보상·마우스패드 교환","code":null,"codeLabel":null,"url":"https://events.kr.riotgames.com/2026valpcb","urlLabel":"발로란트 이벤트","deadline":"2027-01-05T23:59","expires":"2027-01-05T23:59","dday":null,"deadlineNote":null,"recurring":null,"status":"active","note":"마감 후 당첨자 일괄 안내","sourceUrl":"https://events.kr.riotgames.com/2026valpcb","verifiedAt":"2027-01-01","verifiedDate":"2027-01-01","checked":"2027-01-01","tags":["valorant","pcconsole","legacy"]},
 {"id":"val-jan-pcbang","game":"valorant","gameName":"발로란트","category":"pcconsole","cat":"valorant","title":"1월 PC방 무료 혜택 이벤트","desc":"모든 요원 무료 · 경험치 20% 부스트 · 무료 스킨 6종 (12/31~1/29)","host":null,"prize":null,"reward":"모든 요원 무료 · 경험치 20% 부스트 · 스킨 6종","code":null,"codeLabel":null,"url":"https://playvalorant.com/ko-kr/news/","urlLabel":"발로란트 공식 소식","deadline":"2027-01-29","expires":"2027-01-29","dday":null,"deadlineNote":null,"recurring":null,"status":"active","note":null,"sourceUrl":"https://playvalorant.com/ko-kr/news/","verifiedAt":"2027-01-01","verifiedDate":"2027-01-01","checked":"2027-01-01","tags":["valorant","pcconsole","legacy"]},
 {"id":"bh-wyhy","game":"butcherhero","gameName":"버쳐히어로","category":"gamecode","cat":"butcherhero","title":"WYHY","desc":"버쳐히어로 프로모 코드 · 실사용 적용 확인(2026-12-31)","host":null,"prize":null,"reward":"프로모 보상(게임 내 확인)","code":"WYHY","codeLabel":"프로모 코드","url":"https://hub.butcherhero.org","urlLabel":"공식 허브","deadline":null,"expires":null,"dday":null,"deadlineNote":"종료일 미발표","recurring":null,"status":"active","note":null,"sourceUrl":"https://hub.butcherhero.org","verifiedAt":"2027-01-01","verifiedDate":"2027-01-01","checked":"2027-01-01","tags":["butcherhero","gamecode","legacy"]},
-{"id":"prize-kca-media77","game":"prize-events","gameName":"무료 경품·이벤트","category":"prize","cat":"prize-events","title":"《미디어 이슈&트렌드》 77호 퀴즈 이벤트","desc":"77호 현장리포트 읽고 빈칸 퀴즈 맞히기","host":"한국방송통신전파진흥원(KCA)","prize":"메가MGC커피 아메리카노 100명","reward":"메가MGC커피 아메리카노 100명","code":null,"codeLabel":null,"url":"https://form.naver.com/response/6WbAiHeF2vl","urlLabel":"응모 폼","deadline":"2027-01-31","expires":"2027-01-31","dday":null,"deadlineNote":null,"recurring":null,"status":"active","note":"발표: 《미디어 이슈&트렌드》 78호 웹진","sourceUrl":"https://form.naver.com/response/6WbAiHeF2vl","verifiedAt":"2027-01-01","verifiedDate":"2027-01-01","checked":"2027-01-01","tags":["prize-events","prize","legacy","prize"]},
-{"id":"prize-gangseo-quiz","game":"prize-events","gameName":"무료 경품·이벤트","category":"prize","cat":"prize-events","title":"2026년 12월 강서구보 퀴즈 이벤트","desc":"강서구보 4면 기사 읽고 3글자 빈칸 맞히기","host":"부산광역시 강서구","prize":"모바일 상품권 2만원권 10명","reward":"모바일 상품권 2만원권 10명","code":null,"codeLabel":null,"url":"https://docs.google.com/forms/d/e/1FAIpQLScQIb6UnN71x2AaC_bdk8o-SW1N5t51p1eZ_8JB7hKQ-wY2rw/viewform","urlLabel":"응모 폼","deadline":"2027-01-10","expires":"2027-01-10","dday":null,"deadlineNote":null,"recurring":null,"status":"active","note":"발표: 2027년 1월호 강서구보","sourceUrl":"https://docs.google.com/forms/d/e/1FAIpQLScQIb6UnN71x2AaC_bdk8o-SW1N5t51p1eZ_8JB7hKQ-wY2rw/viewform","verifiedAt":"2027-01-01","verifiedDate":"2027-01-01","checked":"2027-01-01","tags":["prize-events","prize","legacy","prize"]},
-{"id":"prize-kyowon-winter","game":"prize-events","gameName":"무료 경품·이벤트","category":"prize","cat":"prize-events","title":"겨울독서 이벤트 — 비밀 암호를 찾아라!","desc":"도서 검색 결과 숫자 세 개로 비밀 암호 완성하기","host":"교원 빨간펜","prize":"도미노 피자+콜라 10명 · 투썸 스트로베리 초코 생크림 5명 · 스타벅스 카페라떼 20명 (총 35명)","reward":"도미노 피자+콜라 10명 · 투썸 스트로베리 초코 생크림 5명 · 스타벅스 카페라떼 20명 (총 35명)","code":null,"codeLabel":null,"url":"https://www.kyowonedu.com/KEP/EVT/2026/WINTERCODE.jsp","urlLabel":"이벤트 페이지","deadline":"2027-01-10","expires":"2027-01-10","dday":null,"deadlineNote":null,"recurring":null,"status":"active","note":"발표 2027-01-20 · 경품 발송 2027-01-29","sourceUrl":"https://www.kyowonedu.com/KEP/EVT/2026/WINTERCODE.jsp","verifiedAt":"2027-01-01","verifiedDate":"2027-01-01","checked":"2027-01-01","tags":["prize-events","prize","legacy","prize"]},
-{"id":"prize-independence-timeline","game":"prize-events","gameName":"무료 경품·이벤트","category":"prize","cat":"prize-events","title":"독립기념관 웹진 442호 「독립 타임라인을 맞혀라!」","desc":"역사 사건 세 개를 시간 순서대로 줄 세우는 퀴즈","host":"독립기념관","prize":"커피 기프티콘 10명","reward":"커피 기프티콘 10명","code":null,"codeLabel":null,"url":"https://form.naver.com/response/JF5JNqldAvq","urlLabel":"응모 폼","deadline":"2027-01-22T23:30","expires":"2027-01-22T23:30","dday":null,"deadlineNote":null,"recurring":null,"status":"active","note":"발표 2027-01-25","sourceUrl":"https://form.naver.com/response/JF5JNqldAvq","verifiedAt":"2027-01-01","verifiedDate":"2027-01-01","checked":"2027-01-01","tags":["prize-events","prize","legacy","prize"]},
-{"id":"prize-programmers-ai-campus","game":"prize-events","gameName":"무료 경품·이벤트","category":"prize","cat":"prize-events","title":"AI 캠퍼스 오픈 이벤트: 프로그래머스와 역량(羊) 키우기","desc":"AI 역량에 관한 3문항 응답 이벤트","host":"프로그래머스","prize":"배달의민족 5만 원 상품권 3명 · 투썸플레이스 아메리카노 10명 · 참여자 전원 취업 포트폴리오 가이드","reward":"배달의민족 5만 원 상품권 3명 · 투썸플레이스 아메리카노 10명 · 참여자 전원 취업 포트폴리오 가이드","code":null,"codeLabel":null,"url":"https://docs.google.com/forms/d/e/1FAIpQLScaT_mHxue-dUsG5zFV1b34nrAZHP5shSD8Sxtz64C3DDU-IA/viewform","urlLabel":"응모 폼","deadline":"2027-01-10T23:59","expires":"2027-01-10T23:59","dday":null,"deadlineNote":null,"recurring":null,"status":"active","note":"발표: 당첨자 개별 안내","sourceUrl":"https://docs.google.com/forms/d/e/1FAIpQLScaT_mHxue-dUsG5zFV1b34nrAZHP5shSD8Sxtz64C3DDU-IA/viewform","verifiedAt":"2027-01-01","verifiedDate":"2027-01-01","checked":"2027-01-01","tags":["prize-events","prize","legacy","prize"]},
 {"id":"gen-tsaritsa","game":"genshin","gameName":"원신","category":"gamecode","cat":"genshin","title":"원신 EP 「And the Snow Falls」 리딤코드","desc":"스페셜 EP 공개 기념 공식 리딤코드","host":null,"prize":null,"reward":"원석 30 · 모라 20,000 · 영웅의 경험 2","code":"TSARITSA","codeLabel":"리딤코드","url":"https://genshin.hoyoverse.com/ko/gift?code=TSARITSA","urlLabel":"원신 리딤 페이지","deadline":"2027-01-31T01:00","expires":"2027-01-31T01:00","dday":null,"deadlineNote":null,"recurring":null,"status":"active","note":"공식 공개 코드 · 2027-01-31 01:00(KST) 만료","sourceUrl":"https://chchwiki.com/genshin/codes/","verifiedAt":"2027-01-01","verifiedDate":"2027-01-01","checked":"2027-01-01","tags":["genshin","gamecode","hoyoverse"]},
 {"id":"gen-tsaritsas-call","game":"genshin","gameName":"원신","category":"gamecode","cat":"genshin","title":"차르차의 외침 공식 리딤코드","desc":"원신 7.2 공식 공개 리딤코드","host":null,"prize":null,"reward":"원석 40 · 모라 20,000 · 영웅의 경험 3","code":"TsaritsasCallToArms","codeLabel":"리딤코드","url":"https://genshin.hoyoverse.com/ko/gift?code=TsaritsasCallToArms","urlLabel":"원신 리딤 페이지","deadline":"2027-01-16T00:59","expires":"2027-01-16T00:59","dday":null,"deadlineNote":null,"recurring":null,"status":"active","note":"공식 공개 코드 · 2027-01-16 00:59(KST) 만료","sourceUrl":"https://chchwiki.com/genshin/codes/","verifiedAt":"2027-01-01","verifiedDate":"2027-01-01","checked":"2027-01-01","tags":["genshin","gamecode","hoyoverse"]},
 {"id":"gen-happynewyear","game":"genshin","gameName":"원신","category":"gamecode","cat":"genshin","title":"새해 선물 공식 리딤코드","desc":"HoYoverse 새해 이벤트 공식 리딤코드","host":null,"prize":null,"reward":"모라 20,000 · 영웅의 경험 3 · 새해 요리 5종","code":"HAPPYNEWYEAR","codeLabel":"리딤코드","url":"https://genshin.hoyoverse.com/ko/gift?code=HAPPYNEWYEAR","urlLabel":"원신 리딤 페이지","deadline":"2027-01-10T01:00","expires":"2027-01-10T01:00","dday":null,"deadlineNote":null,"recurring":null,"status":"active","note":"2027-01-10 01:00(KST) 만료","sourceUrl":"https://chchwiki.com/genshin/codes/","verifiedAt":"2027-01-01","verifiedDate":"2027-01-01","checked":"2027-01-01","tags":["genshin","gamecode","hoyoverse"]},
@@ -531,37 +628,52 @@ const FALLBACK_ITEMS = [
 const META = {
   siteName: "루트탭 (LootTap)",
   checkedDate: FALLBACK_META.checkedDate || "2027-01-01",
-  footNote: "루트탭 (LootTap) — 교차 검증된 무료 게임 코드·보상·경품 모음 · 개인정보 없음"
+  footNote: "루트탭 (LootTap) — 교차 검증된 무료 게임 코드·보상 모음 · 개인정보 없음"
 };
 
 const CATS = [
   { id: "all",      name: "전체",       icon: "i-sparkles", color: "#6C8CFF" },
   { id: "gamecode", name: "게임코드",   icon: "i-gamepad",  color: "#22C55E" },
-  { id: "pcconsole",name: "PC·콘솔",    icon: "i-monitor",  color: "#FF4655" },
-  { id: "prize",    name: "경품·이벤트", icon: "i-gift",     color: "#EC4899" }
+  { id: "pcconsole",name: "PC·콘솔",    icon: "i-monitor",  color: "#FF4655" }
 ];
 
+/* 게임별 고유 컬러·2글자 이니셜·입력 페이지(redeem)·입력 방법 팁 */
 const GAME_META = {
-  genshin:      { name: "원신",                color: "#3B82F6", order: 1 },
-  starrail:     { name: "붕괴: 스타레일",       color: "#8B5CF6", order: 2 },
-  zzz:          { name: "젠레스 존 제로",       color: "#22C55E", order: 3 },
-  nikke:        { name: "승리의 여신: 니케",    color: "#EF4444", order: 4 },
-  wuwa:         { name: "명조: 워더링 웨이브",  color: "#EAB308", order: 5 },
-  "cookierun-kingdom": { name: "쿠키런: 킹덤",  color: "#EC4899", order: 6 },
-  eversoul:     { name: "에버소울",            color: "#A855F7", order: 7 },
-  afkjourney:   { name: "AFK: 새로운 여정",     color: "#14B8A6", order: 8 },
-  baseballgo:   { name: "프로야구GO",          color: "#0EA5E9", order: 9 },
-  roblox:       { name: "로블록스",            color: "#F43F5E", order: 10 },
-  valorant:     { name: "발로란트",            color: "#FF4655", order: 11 },
-  butcherhero:  { name: "버쳐히어로",          color: "#84CC16", order: 12 },
-  brawlstars:   { name: "브롤스타즈",          color: "#F59E0B", order: 13 },
-  clashroyale:  { name: "클래시 로얄",         color: "#60A5FA", order: 14 },
-  "prize-events": { name: "무료 경품·이벤트",   color: "#EC4899", order: 99 }
+  genshin:      { name: "원신",                short: "원신", color: "#3B82F6", order: 1, redeem: "https://genshin.hoyoverse.com/ko/gift",
+                  howto: "공식 리딤 페이지(genshin.hoyoverse.com/ko/gift)에 로그인해 코드를 입력하거나, 게임 내 설정의 리딤코드 메뉴에서 교환하세요." },
+  starrail:     { name: "붕괴: 스타레일",       short: "스타", color: "#F472B6", color2: "#FBBF24", order: 2, redeem: "https://hsr.hoyoverse.com/gift",
+                  howto: "공식 리딤 페이지(hsr.hoyoverse.com/gift)에서 코드를 입력하거나, 게임 내 메뉴의 리딤코드 교환에서 등록하세요." },
+  zzz:          { name: "젠레스 존 제로",       short: "젠레", color: "#A3E635", order: 3, redeem: "https://zenless.hoyoverse.com/redemption",
+                  howto: "공식 리딤 페이지(zenless.hoyoverse.com/redemption)에서 코드를 입력하거나, 게임 내 메뉴의 리딤코드 교환에서 등록하세요." },
+  nikke:        { name: "승리의 여신: 니케",    short: "니케", color: "#EF4444", order: 4, redeem: "https://www.blablalink.com",
+                  howto: "Blablalink(blablalink.com) CD-KEY 등록 또는 게임 내 쿠폰 등록 메뉴에서 코드를 입력하고 우편함에서 보상을 받으세요." },
+  wuwa:         { name: "명조: 워더링 웨이브",  short: "명조", color: "#14B8A6", order: 5,
+                  howto: "게임 내 설정의 쿠폰 코드 입력 메뉴에서 코드를 등록하고 우편함에서 보상을 받으세요." },
+  "cookierun-kingdom": { name: "쿠키런: 킹덤",  short: "쿠킹", color: "#F97316", order: 6, redeem: "https://coupon.devplay.com/coupon/ck/ko",
+                  howto: "DevPlay 쿠폰 페이지(coupon.devplay.com/coupon/ck/ko) 또는 게임 내 쿠폰 사용 메뉴에서 코드를 입력하세요." },
+  eversoul:     { name: "에버소울",            short: "에버", color: "#8B5CF6", order: 7,
+                  howto: "게임 내 설정의 쿠폰 입력 메뉴에서 코드를 등록하고 우편함에서 받으세요." },
+  afkjourney:   { name: "AFK: 새로운 여정",     short: "AFK",  color: "#10B981", order: 8,
+                  howto: "게임 내 설정의 쿠폰 교환 메뉴에서 코드를 입력하고 우편함에서 받으세요." },
+  baseballgo:   { name: "프로야구GO",          short: "야구", color: "#0EA5E9", order: 9,
+                  howto: "게임 내 옵션 > 계정의 쿠폰 입력에서 코드를 넣으면 우편함으로 보상이 지급됩니다." },
+  roblox:       { name: "로블록스",            short: "로블", color: "#64748B", order: 10, redeem: "https://www.roblox.com/redeem",
+                  howto: "공식 리딤 페이지(roblox.com/redeem)에서 코드를 입력하고 인벤토리에서 확인하세요." },
+  valorant:     { name: "발로란트",            short: "발로", color: "#FF4655", order: 11, redeem: "https://shop.riotgames.com/redeem",
+                  howto: "라이엇 코드 등록(shop.riotgames.com/redeem)에서 코드를 등록하고 게임 내에서 확인하세요." },
+  butcherhero:  { name: "버쳐히어로",          short: "버쳐", color: "#F59E0B", order: 12, redeem: "https://hub.butcherhero.org",
+                  howto: "공식 허브(hub.butcherhero.org) 또는 게임 내 프로모 코드 입력 메뉴에서 코드를 등록하세요." },
+  brawlstars:   { name: "브롤스타즈",          short: "브롤", color: "#FACC15", order: 13,
+                  howto: "슈퍼셀 스토어(store.supercell.com)에서 로그인해 보상을 받거나, 코드형 보상은 게임 내 로비에서 입력하세요." },
+  clashroyale:  { name: "클래시 로얄",         short: "클로", color: "#2563EB", order: 14,
+                  howto: "슈퍼셀 스토어(store.supercell.com)에서 로그인해 보상을 받으세요. 이모트·박스는 게임 내에서 확인할 수 있어요." }
 };
 
 let ITEMS = [];
 let ITEM_META = {};
 let ITEM_BY_ID = {};
+var favGames = {};
+var copiedFlash = {};
 
 /* 기존(v1) 카드 구조와 신규 구조를 모두 받아들이는 정규화 */
 function normItem(raw) {
@@ -569,7 +681,7 @@ function normItem(raw) {
   it.game = it.game || it.cat || "etc";
   const gm = GAME_META[it.game];
   it.gameName = it.gameName || (gm ? gm.name : it.game);
-  it.category = it.category || (it.cat === "prize" ? "prize" : "gamecode");
+  it.category = it.category || ((it.cat === "prize" || it.game === "prize-events") ? "prize" : "gamecode");
   it.cat = it.cat || it.game;
   it.reward = it.reward || it.prize || "";
   if (it.deadline == null && it.expires != null) it.deadline = it.expires;
@@ -589,6 +701,7 @@ const THEME_KEY = "loottap:v1:theme";
 const SESSION_CAT_KEY = "loottap:v1:cat";
 const SESSION_GAME_KEY = "loottap:v1:game";
 const SESSION_VIEW_KEY = "loottap:v1:view";
+const FAV_KEY = "loottap:v1:fav_games";
 
 function esc(s) {
   return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
@@ -597,9 +710,24 @@ function esc(s) {
 }
 function norm(s) { return String(s == null ? "" : s).toLowerCase().replace(/\s+/g, " ").trim(); }
 function gameMeta(id) {
-  return GAME_META[id] || { name: id, color: "#888888", order: 500 };
+  return GAME_META[id] || { name: id, short: String(id).slice(0, 2).toUpperCase(), color: "#888888", order: 500 };
 }
 function gameNameOf(it) { return it.gameName || gameMeta(it.game).name; }
+function pickTextOn(hex) {
+  const h = String(hex || "").replace("#", "");
+  if (h.length < 6) return "#FFFFFF";
+  const r = parseInt(h.slice(0, 2), 16), g = parseInt(h.slice(2, 4), 16), b = parseInt(h.slice(4, 6), 16);
+  const lum = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+  return lum > 0.62 ? "#0B0E17" : "#FFFFFF";
+}
+function avatarHTML(game, size) {
+  const gm = gameMeta(game);
+  const bg = gm.color2 ? ("linear-gradient(135deg, " + gm.color + ", " + gm.color2 + ")") : gm.color;
+  const fg = gm.color2 ? "#231400" : pickTextOn(gm.color);
+  const cls = "gavatar" + (size ? " " + size : "");
+  const label = gm.short || String(gm.name || "").slice(0, 2);
+  return '<span class="' + cls + '" style="background:' + esc(bg) + ";color:" + esc(fg) + '" aria-hidden="true">' + esc(label) + "</span>";
+}
 
 /* "YYYY-MM-DD" → 그날 23:59:59(KST) 마감, "YYYY-MM-DDTHH:mm" → 그 시각(KST) 마감 */
 function parseDeadline(s) {
@@ -659,6 +787,25 @@ function sortItems(items, nowMs) {
   });
   return rows.map(function (r) { return r.it; });
 }
+/* "오늘 · 곧 마감" 스트립: 코드가 있고 D-0~D-3(기본 3일) 안에 마감하는 미만료 항목만 */
+function urgentCodes(items, nowMs, maxDays) {
+  const limit = maxDays == null ? 3 : maxDays;
+  const rows = [];
+  for (const it of items) {
+    if (!it.code) continue;
+    if (isExpiredItem(it, nowMs)) continue;
+    const info = ddayInfo(it.deadline, nowMs);
+    if (!info || info.state !== "open" || info.days > limit) continue;
+    rows.push({ it: it, info: info });
+  }
+  rows.sort(function (a, b) {
+    if (a.info.days !== b.info.days) return a.info.days - b.info.days;
+    const ga = gameMeta(a.it.game).order, gb = gameMeta(b.it.game).order;
+    if (ga !== gb) return ga - gb;
+    return 0;
+  });
+  return rows;
+}
 function filterItems(items, opts) {
   const q = norm(opts.query);
   const claimedMap = opts.claimed || {};
@@ -678,7 +825,8 @@ function filterItems(items, opts) {
     return true;
   });
 }
-function groupItems(items, nowMs) {
+function groupItems(items, nowMs, favs) {
+  const favMap = favs || favGames || {};
   const map = {};
   const keys = [];
   for (const it of items) {
@@ -701,6 +849,8 @@ function groupItems(items, nowMs) {
     return g;
   });
   groups.sort(function (a, b) {
+    const fa = favMap[a.game] ? 0 : 1, fb = favMap[b.game] ? 0 : 1;
+    if (fa !== fb) return fa - fb;
     if (a.minMs !== b.minMs) return a.minMs - b.minMs;
     if (a.order !== b.order) return a.order - b.order;
     return a.name.localeCompare(b.name, "ko");
@@ -712,7 +862,7 @@ function computeStats(items, claimedMap, nowMs) {
   const games = {};
   let codes = 0, urgent = 0, done = 0;
   for (const it of items) {
-    if (it.category !== "prize") games[it.game] = true;
+    games[it.game] = true;
     if (it.code && !isExpiredItem(it, nowMs)) codes++;
     if (claimedMap && claimedMap[it.id]) { done++; continue; }
     if (isExpiredItem(it, nowMs)) continue;
@@ -720,6 +870,22 @@ function computeStats(items, claimedMap, nowMs) {
     if (info && info.state === "open" && info.days <= 7) urgent++;
   }
   return { games: Object.keys(games).length, codes: codes, urgent: urgent, claimed: done, total: items.length };
+}
+function gameCounts(items) {
+  const counts = {};
+  for (const it of items) counts[it.game] = (counts[it.game] || 0) + 1;
+  return counts;
+}
+/* 게임 칩 순서: 즐겨찾기 고정 게임 → 기본 순서(order) */
+function orderedGames(counts, favs) {
+  const favMap = favs || favGames || {};
+  return Object.keys(counts).sort(function (a, b) {
+    const fa = favMap[a] ? 0 : 1, fb = favMap[b] ? 0 : 1;
+    if (fa !== fb) return fa - fb;
+    const ga = gameMeta(a), gb = gameMeta(b);
+    if (ga.order !== gb.order) return ga.order - gb.order;
+    return ga.name.localeCompare(gb.name, "ko");
+  });
 }
 
 /* ============================================================
@@ -740,6 +906,17 @@ function setClaimed(id, on) {
     else { localStorage.removeItem(CLAIM_PREFIX + id); localStorage.removeItem(LEGACY_CLAIM_PREFIX + id); }
   } catch (e) {}
 }
+function readFavs() {
+  const map = {};
+  try {
+    const v = JSON.parse(localStorage.getItem(FAV_KEY) || "[]");
+    if (Array.isArray(v)) for (const g of v) if (typeof g === "string" && GAME_META[g]) map[g] = true;
+  } catch (e) {}
+  return map;
+}
+function saveFavs() {
+  try { localStorage.setItem(FAV_KEY, JSON.stringify(Object.keys(favGames))); } catch (e) {}
+}
 function readSession(key, fallback) { try { const v = sessionStorage.getItem(key); return v == null ? fallback : v; } catch (e) { return fallback; } }
 function writeSession(key, val) { try { sessionStorage.setItem(key, val); } catch (e) {} }
 
@@ -757,50 +934,66 @@ function badgeHTML(it, nowMs) {
   if (expired) return '<span class="badge expired">마감</span>';
   return '<span class="badge nodate">' + esc(it.deadlineNote || "마감일 미표기") + "</span>";
 }
-function cardHTML(it, nowMs, claimedMap) {
+/* 코드 입력(또는 안내) 링크: 카드 url → 게임 공식 리딤 페이지 → 출처(안내) */
+function enterLink(it) {
   const gm = gameMeta(it.game);
-  const catName = it.category === "prize" ? "경품·이벤트" : gameNameOf(it);
+  if (it.url) return { href: it.url, label: "입력" };
+  if (gm && gm.redeem) return { href: gm.redeem, label: "입력" };
+  if (it.sourceUrl) return { href: it.sourceUrl, label: "안내" };
+  return null;
+}
+function cardHTML(it, nowMs, claimedMap) {
   const done = !!(claimedMap && claimedMap[it.id]);
   const expired = isExpiredItem(it, nowMs);
+  const copied = !!copiedFlash[it.id];
   const cls = "item" + (done ? " done" : "") + (expired ? " expired" : "");
   const out = [];
   out.push('<article class="' + cls + '" data-id="' + esc(it.id) + '" data-game="' + esc(it.game) + '">');
-  out.push('<div class="item-top"><span class="cat"><span class="dot" style="background:' + esc(gm.color) + '"></span>' + esc(catName) + "</span>" + badgeHTML(it, nowMs) + "</div>");
+  out.push('<div class="item-top">' +
+    '<span class="cat">' + avatarHTML(it.game, "sm") + "<span>" + esc(gameNameOf(it)) + "</span></span>" +
+    '<span class="item-top-r">' + badgeHTML(it, nowMs) +
+    '<button type="button" class="claim-btn' + (done ? " on" : "") + '" data-action="claim" data-id="' + esc(it.id) + '" aria-pressed="' + (done ? "true" : "false") + '" aria-label="' + esc(it.title) + (done ? " 수령 완료 해제" : " 수령 완료 표시") + '">' +
+    '<span class="box" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span><span>' + (done ? "수령됨" : "수령") + "</span></button>" +
+    "</span></div>");
   out.push('<h3 class="item-title">' + esc(it.title) + "</h3>");
   if (it.desc || it.host) {
-    out.push('<p class="item-desc">' + (it.host ? '<span class="host">' + esc(it.host) + "</span> · " : "") + esc(it.desc || "") + "</p>");
+    out.push('<p class="item-desc" title="' + esc(it.desc || "") + '">' + (it.host ? '<span class="host">' + esc(it.host) + "</span> · " : "") + esc(it.desc || "") + "</p>");
   }
-  const rewardText = it.category === "prize" ? (it.prize || it.reward) : it.reward;
+  const rewardText = it.reward || it.prize;
   if (rewardText) {
-    out.push('<p class="reward"><span class="reward-k">' + (it.category === "prize" ? "경품" : "보상") + "</span><span>" + esc(rewardText) + "</span></p>");
+    out.push('<p class="reward"><span class="reward-k">보상</span><span>' + esc(rewardText) + "</span></p>");
   }
+  let enterHref = "";
   if (it.code) {
-    out.push(
-      '<div class="code-row"><span class="code-label">' + esc(it.codeLabel || "코드") + "</span>" +
-      '<code class="code">' + esc(it.code) + "</code>" +
-      '<button type="button" class="copy-btn" data-action="copy" data-id="' + esc(it.id) + '" aria-label="' + esc(it.title) + ' 코드 복사">' +
-      '<svg class="icon sm" aria-hidden="true"><use href="#i-copy"></use></svg><span>복사</span></button></div>'
-    );
+    const link = enterLink(it);
+    let enter = "";
+    if (link) {
+      enterHref = link.href;
+      enter = '<a class="enter-btn" href="' + esc(link.href) + '" target="_blank" rel="noopener noreferrer" aria-label="' + esc(it.title) + " 코드 " + esc(link.label) + ' 페이지 열기">' + esc(link.label) + '<svg class="icon xs" aria-hidden="true"><use href="#i-external"></use></svg></a>';
+    }
+    out.push('<div class="code-block">' +
+      '<code class="code" title="' + esc(it.code) + '">' + esc(it.code) + "</code>" +
+      '<div class="code-btns">' +
+      '<button type="button" class="copy-btn' + (copied ? " copied" : "") + '" data-action="copy" data-id="' + esc(it.id) + '" aria-label="' + esc(it.title) + ' 코드 복사">' +
+      '<svg class="icon sm" aria-hidden="true"><use href="#i-' + (copied ? "check" : "copy") + '"></use></svg><span>' + (copied ? "복사됨" : "복사") + "</span></button>" +
+      enter + "</div></div>");
   }
   if (it.note) out.push('<p class="item-note">' + esc(it.note) + "</p>");
   const dlText = it.deadline ? formatDeadline(it.deadline) : "";
-  out.push(
-    '<div class="item-meta"><span class="verified-tag"><svg class="icon xs" aria-hidden="true"><use href="#i-check"></use></svg>검증됨</span>' +
+  out.push('<div class="item-meta"><span class="verified-tag"><svg class="icon xs" aria-hidden="true"><use href="#i-check"></use></svg>검증됨</span>' +
     (it.checked ? '<span class="meta-date">' + esc(it.checked) + " 확인</span>" : "") +
     (dlText ? '<span class="meta-dl">' + esc(dlText) + "</span>" : "") +
-    (it.sourceUrl ? '<a class="src-link" href="' + esc(it.sourceUrl) + '" target="_blank" rel="noopener noreferrer" aria-label="출처 열기"><svg class="icon xs" aria-hidden="true"><use href="#i-external"></use></svg>출처</a>' : "") +
-    "</div>"
-  );
-  out.push('<div class="actions">');
-  if (it.url) {
-    out.push('<a class="open-btn" href="' + esc(it.url) + '" target="_blank" rel="noopener noreferrer">' + esc(it.urlLabel || "공식 페이지") + '<svg class="icon xs" aria-hidden="true"><use href="#i-external"></use></svg></a>');
+    (it.sourceUrl && it.sourceUrl !== enterHref ? '<a class="src-link" href="' + esc(it.sourceUrl) + '" target="_blank" rel="noopener noreferrer" aria-label="출처 열기"><svg class="icon xs" aria-hidden="true"><use href="#i-external"></use></svg>출처</a>' : "") +
+    "</div>");
+  if (!it.code && it.url) {
+    out.push('<div class="actions"><a class="open-btn" href="' + esc(it.url) + '" target="_blank" rel="noopener noreferrer">' + esc(it.urlLabel || "공식 페이지") + '<svg class="icon xs" aria-hidden="true"><use href="#i-external"></use></svg></a></div>');
   }
-  out.push(
-    '<button type="button" class="claim-btn' + (done ? " on" : "") + '" data-action="claim" data-id="' + esc(it.id) + '" aria-pressed="' + (done ? "true" : "false") + '">' +
-    '<span class="box" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span>' + (done ? "수령 완료됨" : "수령 완료") + "</button>"
-  );
-  out.push("</div></article>");
+  out.push("</article>");
   return out.join("");
+}
+function ddayInfoFromMs(ms, nowMs) {
+  const days = Math.max(0, kstDayNumber(ms) - kstDayNumber(nowMs));
+  return { days: days };
 }
 function groupHTML(g, nowMs, claimedMap) {
   const openKey = "loottap:v1:open:" + g.game;
@@ -810,23 +1003,25 @@ function groupHTML(g, nowMs, claimedMap) {
   badges.push('<span class="g-badge">' + g.items.length + "개</span>");
   if (g.codeCount > 0) badges.push('<span class="g-badge codecnt">코드 ' + g.codeCount + "</span>");
   if (soonest && soonest.days <= 3) badges.push('<span class="g-badge soon">' + (soonest.days === 0 ? "오늘 마감" : "D-" + soonest.days) + "</span>");
+  const fav = !!favGames[g.game];
+  const gm = gameMeta(g.game);
   let firstTitle = g.items[0] ? g.items[0].title : "";
   let html = '<details class="group" data-game="' + esc(g.game) + '"' + (savedOpen === "0" ? "" : " open") + ">";
-  html += '<summary aria-label="' + esc(g.name) + " 묶음 펼치기/접기\">" +
-    '<span class="g-dot" style="background:' + esc(g.color) + '"></span>' +
+  html += '<summary aria-label="' + esc(g.name) + ' 묶음 펼치기/접기">' +
+    avatarHTML(g.game, "lg") +
     '<span class="g-name">' + esc(g.name) + "</span>" +
     badges.join("") +
     '<span class="g-preview">' + esc(firstTitle) + "</span>" +
+    '<button type="button" class="fav-btn" data-fav="' + esc(g.game) + '" aria-pressed="' + (fav ? "true" : "false") + '" aria-label="' + esc(g.name) + ' 즐겨찾기 고정" title="즐겨찾기 고정">' +
+    '<svg class="icon" aria-hidden="true"><use href="#i-star"></use></svg></button>' +
     '<svg class="icon g-chev" aria-hidden="true"><use href="#i-chevron-down"></use></svg>' +
     "</summary>";
+  const howto = (gm && gm.howto) ? gm.howto : "카드의 [복사]로 코드를 복사하고 [입력] 링크에서 공식 페이지로 이동해 입력하세요.";
+  html += '<details class="howto"><summary><svg class="icon" aria-hidden="true"><use href="#i-help"></use></svg>입력 방법<svg class="icon h-chev" aria-hidden="true"><use href="#i-chevron-down"></use></svg></summary><p>' + esc(howto) + "</p></details>";
   html += '<div class="cards">';
   for (const it of g.items) html += cardHTML(it, nowMs, claimedMap);
   html += "</div></details>";
   return html;
-}
-function ddayInfoFromMs(ms, nowMs) {
-  const days = Math.max(0, kstDayNumber(ms) - kstDayNumber(nowMs));
-  return { days: days };
 }
 
 /* ============================================================
@@ -835,14 +1030,37 @@ function ddayInfoFromMs(ms, nowMs) {
 var claimed = {};
 var state = { query: "", cat: "all", game: "all", view: "all" };
 var toastTimer = null;
+var toastUndoId = null;
 
-function showToast(msg) {
+function hideToast() {
   const el = document.getElementById("toast");
+  const btn = document.getElementById("toastUndo");
+  if (el) el.classList.remove("show");
+  if (btn) btn.hidden = true;
+  toastUndoId = null;
+  if (toastTimer) { clearTimeout(toastTimer); toastTimer = null; }
+}
+function showToast(msg, undoId) {
+  const el = document.getElementById("toast");
+  const txt = document.getElementById("toastMsg");
+  const btn = document.getElementById("toastUndo");
   if (!el) return;
-  el.textContent = msg;
+  if (txt) txt.textContent = msg;
+  else el.textContent = msg;
+  if (btn) btn.hidden = !undoId;
+  toastUndoId = undoId || null;
   el.classList.add("show");
   if (toastTimer) clearTimeout(toastTimer);
-  toastTimer = setTimeout(function () { el.classList.remove("show"); }, 1800);
+  toastTimer = setTimeout(hideToast, undoId ? 5000 : 1800);
+}
+function undoClaim() {
+  const id = toastUndoId;
+  if (!id) return;
+  setClaimed(id, false);
+  delete claimed[id];
+  hideToast();
+  renderAll();
+  showToast("수령 체크를 되돌렸어요");
 }
 function legacyCopy(text) {
   try {
@@ -867,8 +1085,8 @@ function copyText(text, done) {
 }
 function selectCardCode(btn) {
   try {
-    const row = btn && btn.closest ? btn.closest(".code-row") : null;
-    const codeEl = row ? row.querySelector(".code") : null;
+    const block = (btn && btn.closest) ? (btn.closest(".code-block, .code-row") || btn.closest(".ucard")) : null;
+    const codeEl = block ? block.querySelector(".code, .ucode") : null;
     if (codeEl && window.getSelection && document.createRange) {
       const range = document.createRange();
       range.selectNodeContents(codeEl);
@@ -876,6 +1094,36 @@ function selectCardCode(btn) {
       sel.removeAllRanges(); sel.addRange(range);
     }
   } catch (e) {}
+}
+function flashCopied(id) {
+  copiedFlash[id] = true;
+  renderAll();
+  setTimeout(function () {
+    if (copiedFlash[id]) { delete copiedFlash[id]; renderAll(); }
+  }, 1600);
+}
+/* [복사]: 클립보드 복사 + 자동 수령 체크(흐리게·취소선) + 토스트 [되돌리기] */
+function handleCopy(btn) {
+  const id = btn.getAttribute("data-id");
+  const it = ITEM_BY_ID[id];
+  if (!it || !it.code) return;
+  copyText(it.code, function (ok) {
+    if (!ok) {
+      selectCardCode(btn);
+      showToast("코드를 길게 눌러 복사해 주세요");
+      return;
+    }
+    const wasClaimed = !!claimed[id];
+    if (!wasClaimed) {
+      setClaimed(id, true);
+      claimed[id] = true;
+      flashCopied(id);
+      showToast(it.code + " 복사 · 수령 체크됨", id);
+    } else {
+      flashCopied(id);
+      showToast(it.code + " 복사 완료");
+    }
+  });
 }
 function renderChips() {
   const el = document.getElementById("catChips");
@@ -891,31 +1139,58 @@ function renderChips() {
       dot + esc(c.name) + '<span class="cnt">' + n + "</span></button>";
   }).join("");
 }
-function renderGameSelect() {
-  const sel = document.getElementById("gameSelect");
-  if (!sel) return;
-  const counts = {};
-  for (const it of ITEMS) counts[it.game] = (counts[it.game] || 0) + 1;
-  const games = Object.keys(counts).sort(function (a, b) {
-    const ga = gameMeta(a), gb = gameMeta(b);
-    if (ga.order !== gb.order) return ga.order - gb.order;
-    return gameMeta(a).name.localeCompare(gameMeta(b).name, "ko");
-  });
-  let html = '<option value="all">전체 게임 · ' + ITEMS.length + "개</option>";
-  for (const g of games) {
-    html += '<option value="' + esc(g) + '">' + esc(gameMeta(g).name) + " · " + counts[g] + "개</option>";
-  }
-  sel.innerHTML = html;
+function renderGameChips() {
+  const el = document.getElementById("gameChips");
+  if (!el) return;
+  const counts = gameCounts(ITEMS);
+  const games = orderedGames(counts, favGames);
   if (state.game !== "all" && !counts[state.game]) state.game = "all";
-  sel.value = state.game;
+  let html = '<button type="button" class="gchip" data-game="all" aria-pressed="' + (state.game === "all" ? "true" : "false") + '">' +
+    '<svg class="icon" aria-hidden="true"><use href="#i-sparkles"></use></svg>전체<span class="cnt">' + ITEMS.length + "</span></button>";
+  for (const g of games) {
+    const fav = !!favGames[g];
+    html += '<span class="gchip-wrap">' +
+      '<button type="button" class="gchip has-star" data-game="' + esc(g) + '" aria-pressed="' + (state.game === g ? "true" : "false") + '">' +
+      avatarHTML(g, "sm") + "<span>" + esc(gameMeta(g).name) + '</span><span class="cnt">' + counts[g] + "</span></button>" +
+      '<button type="button" class="chip-star" data-fav="' + esc(g) + '" aria-pressed="' + (fav ? "true" : "false") + '" aria-label="' + esc(gameMeta(g).name) + ' 즐겨찾기 고정" title="즐겨찾기 고정">' +
+      '<svg class="icon" aria-hidden="true"><use href="#i-star"></use></svg></button>' +
+      "</span>";
+  }
+  el.innerHTML = html;
+}
+function renderUrgent() {
+  const sec = document.getElementById("urgentStrip");
+  const row = document.getElementById("urgentRow");
+  const note = document.getElementById("urgentCount");
+  if (!sec || !row) return;
+  const now = Date.now();
+  const rows = urgentCodes(ITEMS, now, 3);
+  if (!rows.length) { sec.hidden = true; row.innerHTML = ""; return; }
+  sec.hidden = false;
+  if (note) note.textContent = "D-3 이내 · " + rows.length + "개";
+  let html = "";
+  for (const r of rows) {
+    const it = r.it;
+    const done = !!claimed[it.id];
+    const tone = r.info.days <= 1 ? "hot" : "soon";
+    html += '<article class="ucard" data-game="' + esc(it.game) + '" data-id="' + esc(it.id) + '">' +
+      '<div class="ucard-top"><span class="u-game">' + avatarHTML(it.game, "sm") + '<span class="u-gname">' + esc(gameNameOf(it)) + "</span></span>" +
+      '<span class="badge ' + tone + '">' + (r.info.days === 0 ? "D-0 · 오늘" : "D-" + r.info.days) + "</span></div>" +
+      '<code class="ucode">' + esc(it.code) + "</code>" +
+      '<p class="u-reward">' + esc(it.reward || it.title) + "</p>" +
+      '<button type="button" class="u-copy" data-action="copy" data-id="' + esc(it.id) + '" aria-label="' + esc(it.title) + ' 코드 복사">' +
+      '<svg class="icon sm" aria-hidden="true"><use href="#i-copy"></use></svg><span>' + (done ? "다시 복사" : "복사") + "</span></button>" +
+      "</article>";
+  }
+  row.innerHTML = html;
 }
 function syncControls() {
   const chips = document.querySelectorAll("#catChips .chip");
   for (let i = 0; i < chips.length; i++) chips[i].setAttribute("aria-pressed", chips[i].getAttribute("data-cat") === state.cat ? "true" : "false");
+  const gc = document.querySelectorAll("#gameChips .gchip");
+  for (let i = 0; i < gc.length; i++) gc[i].setAttribute("aria-pressed", gc[i].getAttribute("data-game") === state.game ? "true" : "false");
   const segs = document.querySelectorAll("#viewSeg .seg-btn");
   for (let i = 0; i < segs.length; i++) segs[i].setAttribute("aria-pressed", segs[i].getAttribute("data-view") === state.view ? "true" : "false");
-  const sel = document.getElementById("gameSelect");
-  if (sel && sel.value !== state.game) sel.value = state.game;
   const search = document.getElementById("searchInput");
   if (search && search.value !== state.query) search.value = state.query;
   const clearBtn = document.getElementById("clearBtn");
@@ -942,7 +1217,7 @@ function renderList() {
   if (!listEl) return;
   const now = Date.now();
   const visible = filterItems(ITEMS, { query: state.query, cat: state.cat, game: state.game, view: state.view, claimed: claimed });
-  const groups = groupItems(visible, now);
+  const groups = groupItems(visible, now, favGames);
   if (countEl) countEl.textContent = visible.length + "건";
   if (!visible.length) {
     listEl.innerHTML = "";
@@ -955,6 +1230,11 @@ function renderList() {
   let html = "";
   for (const g of groups) html += groupHTML(g, now, claimed);
   listEl.innerHTML = html;
+}
+function renderAll() {
+  renderStats();
+  renderUrgent();
+  renderList();
 }
 function setState(patch) {
   if ("query" in patch) state.query = patch.query;
@@ -969,9 +1249,18 @@ function toggleClaim(id) {
   const next = !claimed[id];
   setClaimed(id, next);
   if (next) claimed[id] = true; else delete claimed[id];
-  renderStats();
-  renderList();
+  renderAll();
   showToast(next ? "수령 완료로 체크했어요" : "수령 완료를 해제했어요");
+}
+function toggleFav(game) {
+  if (!game || !GAME_META[game]) return;
+  const on = !favGames[game];
+  if (on) favGames[game] = true; else delete favGames[game];
+  saveFavs();
+  renderGameChips();
+  syncControls();
+  renderList();
+  showToast(on ? gameMeta(game).name + " 즐겨찾기 고정" : gameMeta(game).name + " 즐겨찾기 해제");
 }
 function applyTheme(theme, persist) {
   const t = theme === "light" ? "light" : "dark";
@@ -998,6 +1287,7 @@ function initTheme() {
 
 function initApp() {
   claimed = readClaimedMap();
+  favGames = readFavs();
 
   const savedCat = readSession(SESSION_CAT_KEY, "all");
   state.cat = CATS.some(function (c) { return c.id === savedCat; }) ? savedCat : "all";
@@ -1011,10 +1301,9 @@ function initApp() {
   if (foot) foot.textContent = META.footNote;
 
   renderChips();
-  renderGameSelect();
+  renderGameChips();
+  renderAll();
   syncControls();
-  renderStats();
-  renderList();
 
   const searchEl = document.getElementById("searchInput");
   if (searchEl) searchEl.addEventListener("input", function () { setState({ query: searchEl.value }); });
@@ -1025,8 +1314,20 @@ function initApp() {
     const btn = e.target && e.target.closest ? e.target.closest("button[data-cat]") : null;
     if (btn) setState({ cat: btn.getAttribute("data-cat") });
   });
-  const selEl = document.getElementById("gameSelect");
-  if (selEl) selEl.addEventListener("change", function () { setState({ game: selEl.value }); });
+  const gameChipsEl = document.getElementById("gameChips");
+  if (gameChipsEl) gameChipsEl.addEventListener("click", function (e) {
+    const star = e.target && e.target.closest ? e.target.closest("button[data-fav]") : null;
+    if (star) { toggleFav(star.getAttribute("data-fav")); return; }
+    const chip = e.target && e.target.closest ? e.target.closest("button.gchip[data-game]") : null;
+    if (chip) setState({ game: chip.getAttribute("data-game") });
+  });
+  const urgentRowEl = document.getElementById("urgentRow");
+  if (urgentRowEl) urgentRowEl.addEventListener("click", function (e) {
+    const btn = e.target && e.target.closest ? e.target.closest('button[data-action="copy"]') : null;
+    if (btn) handleCopy(btn);
+  });
+  const undoBtn = document.getElementById("toastUndo");
+  if (undoBtn) undoBtn.addEventListener("click", undoClaim);
   const segEl = document.getElementById("viewSeg");
   if (segEl) segEl.addEventListener("click", function (e) {
     const btn = e.target && e.target.closest ? e.target.closest("button[data-view]") : null;
@@ -1041,41 +1342,33 @@ function initApp() {
       if (d && d.matches && d.matches("details.group")) writeSession("loottap:v1:open:" + d.getAttribute("data-game"), d.open ? "1" : "0");
     }, true);
     listEl.addEventListener("click", function (e) {
+      const favBtn = e.target && e.target.closest ? e.target.closest("summary button[data-fav]") : null;
+      if (favBtn) {
+        e.preventDefault();
+        e.stopPropagation();
+        toggleFav(favBtn.getAttribute("data-fav"));
+        return;
+      }
       const btn = e.target && e.target.closest ? e.target.closest("button[data-action]") : null;
       if (!btn) return;
       const action = btn.getAttribute("data-action");
       const id = btn.getAttribute("data-id");
-      if (action === "claim") {
-        toggleClaim(id);
-      } else if (action === "copy") {
-        const it = ITEM_BY_ID[id];
-        if (!it || !it.code) return;
-        copyText(it.code, function (ok) {
-          if (ok) {
-            btn.classList.add("copied");
-            btn.innerHTML = '<svg class="icon sm" aria-hidden="true"><use href="#i-check"></use></svg><span>복사됨</span>';
-            setTimeout(function () {
-              if (btn.isConnected !== false) {
-                btn.classList.remove("copied");
-                btn.innerHTML = '<svg class="icon sm" aria-hidden="true"><use href="#i-copy"></use></svg><span>복사</span>';
-              }
-            }, 1600);
-            showToast(it.code + " 복사 완료");
-          } else {
-            selectCardCode(btn);
-            showToast("코드를 길게 눌러 복사해 주세요");
-          }
-        });
-      }
+      if (action === "claim") toggleClaim(id);
+      else if (action === "copy") handleCopy(btn);
     });
   }
   document.addEventListener("visibilitychange", function () {
-    if (!document.hidden) { renderStats(); renderList(); }
+    if (!document.hidden) renderAll();
   });
+  if (state.game !== "all" && gameChipsEl && gameChipsEl.scrollIntoView) {
+    const active = gameChipsEl.querySelector('.gchip[aria-pressed="true"]');
+    if (active && active.scrollIntoView) { try { active.scrollIntoView({ block: "nearest", inline: "center" }); } catch (e) {} }
+  }
 }
 
 function setData(items, meta) {
-  ITEMS = items.map(normItem);
+  /* category "prize" 항목은 사이트에서 완전히 제외 — 데이터·캐시에 남아 있어도 화면에는 넣지 않는다 */
+  ITEMS = items.map(normItem).filter(function (it) { return it.category !== "prize"; });
   ITEM_META = meta || {};
   ITEM_BY_ID = {};
   for (const it of ITEMS) ITEM_BY_ID[it.id] = it;

@@ -8,6 +8,10 @@ GitHub Actions에서 하루 2회(KST 10:00 / 22:00) 실행되어
  3) 서로 다른 3개 이상의 출처에서 같은 (게임, 코드)가 확인되고, 어느 출처도 만료로 표시하지 않은 것만 채택하고
  4) 만료된 항목을 제거·중복 제거·JSON 검증 후 data/items.json 과 data/meta.json 을 저장합니다.
 
+범위
+ - 게임 코드·PC/콘솔 보상 전용 사이트입니다. 경품·이벤트(category == "prize") 항목은
+   목록에서 제외하며 다시 추가하지 않습니다.
+
 안전 원칙
  - 네트워크 오류·파싱 실패 시 기존 데이터를 그대로 보존합니다. 절대 0건으로 덮어쓰지 않습니다.
  - 마감일이 지난 항목만 제거하며, 살아 있는 기존 항목은 어떤 이유로도 삭제하지 않습니다.
@@ -76,8 +80,9 @@ GAME_NAMES = {
     "baseballgo": ("프로야구GO", "gamecode"), "roblox": ("로블록스", "pcconsole"),
     "valorant": ("발로란트", "pcconsole"), "butcherhero": ("버쳐히어로", "gamecode"),
     "brawlstars": ("브롤스타즈", "gamecode"), "clashroyale": ("클래시 로얄", "gamecode"),
-    "prize-events": ("무료 경품·이벤트", "prize"),
 }
+# 이 사이트는 게임 코드·PC/콘솔 보상 전용이다. 경품·이벤트(category == "prize")는 수집하지 않는다.
+EXCLUDED_CATEGORIES = {"prize"}
 
 # 코드가 아닌 흔한 대문자 토큰(오탐 방지)
 BLOCKLIST = {
@@ -124,6 +129,13 @@ def parse_deadline_ms(value: str | None) -> int | None:
 def is_expired(item: dict, now: dt.datetime) -> bool:
     ms = parse_deadline_ms(item.get("deadline") or item.get("expires"))
     return ms is not None and int(now.timestamp() * 1000) > ms
+
+
+def is_excluded_item(item: dict) -> bool:
+    """경품·이벤트(prize) 항목인지 — 있으면 목록에서 제거하고 다시 추가하지 않는다."""
+    return (item.get("category") in EXCLUDED_CATEGORIES
+            or item.get("cat") == "prize"
+            or item.get("game") == "prize-events")
 
 
 def log(msg: str) -> None:
@@ -352,6 +364,8 @@ def collect_candidates(sources: list[dict], offline: bool) -> tuple[dict[tuple[s
 def build_new_item(cand: dict, today: str) -> dict:
     game = cand["game"]
     name, category = GAME_NAMES.get(game, (game, "gamecode"))
+    if category in EXCLUDED_CATEGORIES:  # 경품·이벤트는 신규 항목으로 만들지 않는다
+        category = "gamecode"
     code = cand["code"]
     slug = re.sub(r"[^a-z0-9]+", "-", code.lower()).strip("-")[:28]
     first_url = sorted(cand["sources"].keys())[0]
@@ -382,12 +396,14 @@ def min_sources() -> int:
 
 def update(items: list[dict], now: dt.datetime, offline: bool) -> tuple[list[dict], dict]:
     today = today_str(now)
-    report = {"added": [], "removed": [], "duplicated": [], "candidates": 0, "sourcesOk": 0, "sourcesFailed": 0}
+    report = {"added": [], "removed": [], "excluded": [], "duplicated": [], "candidates": 0, "sourcesOk": 0, "sourcesFailed": 0}
 
-    # 1) 만료된 항목 제거 (마감일이 지난 것만)
+    # 1) 경품·이벤트(prize) 제외 + 만료된 항목 제거 (마감일이 지난 것만)
     kept: list[dict] = []
     for it in items:
-        if is_expired(it, now):
+        if is_excluded_item(it):
+            report["excluded"].append(it.get("id"))
+        elif is_expired(it, now):
             report["removed"].append(it.get("id"))
         else:
             kept.append(it)
@@ -416,6 +432,8 @@ def update(items: list[dict], now: dt.datetime, offline: bool) -> tuple[list[dic
     report["candidates"] = len(agg)
     need = min_sources()
     for (game, code_lower), cand in sorted(agg.items()):
+        if game == "prize-events" or GAME_NAMES.get(game, (game, "gamecode"))[1] in EXCLUDED_CATEGORIES:
+            continue
         if len(cand["sources"]) < need:
             continue
         if cand.get("expired"):  # 어느 한 출처라도 만료로 표시하면 채택하지 않는다
@@ -476,7 +494,7 @@ def main(argv=None) -> int:
     if len(updated) == 0:
         log("! 결과가 0건이라 저장하지 않습니다 (기존 데이터 보존)")
         return 3
-    if before - len(report["removed"]) - len(report["duplicated"]) <= 0:
+    if before - len(report["removed"]) - len(report["excluded"]) - len(report["duplicated"]) <= 0:
         log("! 살아 있는 항목이 0건이라 저장하지 않습니다 (기존 데이터 보존)")
         return 3
 
@@ -521,12 +539,14 @@ def main(argv=None) -> int:
     })
 
     log(f"mode={mode} offline={args.offline} today={today_str(now)}")
-    log(f"items: {before} → {len(updated)} (added {len(report['added'])}, removed {len(report['removed'])}, dup {len(report['duplicated'])})")
+    log(f"items: {before} → {len(updated)} (added {len(report['added'])}, removed {len(report['removed'])}, excluded {len(report['excluded'])}, dup {len(report['duplicated'])})")
     log(f"sources: ok {report['sourcesOk']} / failed {report['sourcesFailed']}, candidates {report['candidates']}")
     if report["added"]:
         log("added: " + ", ".join(report["added"]))
     if report["removed"]:
         log("removed(expired): " + ", ".join(str(x) for x in report["removed"]))
+    if report["excluded"]:
+        log("excluded(prize): " + ", ".join(str(x) for x in report["excluded"]))
 
     if args.dry_run:
         log("--dry-run: 파일을 쓰지 않았습니다.")
