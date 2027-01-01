@@ -1,0 +1,47 @@
+name: LootTap 코드 자동 갱신
+
+on:
+  schedule:
+    # KST 10:00 / 22:00 하루 2회 (UTC 01:00 / 13:00)
+    - cron: "0 1,13 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: loottap-update-codes
+  cancel-in-progress: false
+
+jobs:
+  update-codes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: 저장소 체크아웃
+        uses: actions/checkout@v4
+
+      - name: Python 설정
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: 코드 수집·검증·만료 정리
+        # GEMINI_API_KEY Secret을 나중에 추가하면 이 스크립트가 자동으로 Gemini LLM 추출 모드로 켜집니다.
+        # Secret이 없으면 규칙 기반 파서만으로 안전하게 동작합니다.
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python3 scripts/update_codes.py
+
+      - name: 변경 시 자동 커밋 & 푸시 (GitHub Pages 자동 재배포)
+        run: |
+          set -euo pipefail
+          git config user.name "loottap-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/items.json data/meta.json
+          if git diff --cached --quiet; then
+            echo "변경 없음 — 커밋하지 않습니다."
+            exit 0
+          fi
+          git commit -m "chore: 루트탭 코드 자동 갱신 ($(TZ=Asia/Seoul date '+%Y-%m-%d %H:%M KST'))"
+          git push

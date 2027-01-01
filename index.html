@@ -1,0 +1,1113 @@
+<!doctype html>
+<html lang="ko" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark light">
+<meta name="description" content="루트탭(LootTap) — 2027-01-01 기준 교차 검증한 유명 게임 리딤코드·보상·국내 무료 경품을 모은 무료 코드·보상 보드">
+<title>루트탭 (LootTap) — 유명 게임 무료 코드·보상·경품</title>
+<!--
+  루트탭 (LootTap) v2
+  · 데이터: data/items.json (자동 갱신 파이프라인 scripts/update_codes.py + GitHub Actions가 매일 갱신)
+  · 이 파일은 fetch('./data/items.json')로 최신 데이터를 읽고, 실패하면 아래 FALLBACK_ITEMS를 씁니다.
+  · 모든 항목은 2027-01-01 기준 공식 공지·교차 검증 목록에서 확인된 것만 들어 있고, 개인정보는 없습니다.
+-->
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@700;800&display=swap">
+<script>
+  /* 테마는 렌더 전에 바로 적용해 깜빡임을 막습니다. 기본값은 다크 모드. */
+  (function () {
+    var t = "dark";
+    try { t = localStorage.getItem("loottap:v1:theme") === "light" ? "light" : "dark"; } catch (e) {}
+    document.documentElement.setAttribute("data-theme", t);
+  })();
+</script>
+<style>
+:root, html[data-theme="dark"] {
+  --ground: #070910;
+  --card: #12151F;
+  --card-2: #171B28;
+  --fill: #1C2131;
+  --line: #242A3D;
+  --text: #F3F5FB;
+  --quiet: #A7B0C8;
+  --faint: #7D88A6;
+  --key: #6C8CFF;
+  --key-strong: #4F6EF7;
+  --on-key: #FFFFFF;
+  --key-tint: rgba(108, 140, 255, .18);
+  --key-tint-text: #B9C7FF;
+  --green: #86EFAC;
+  --green-bg: rgba(34, 197, 94, .16);
+  --green-fill: #22C55E;
+  --amber: #FCD34D;
+  --amber-bg: rgba(245, 158, 11, .16);
+  --red: #FCA5A5;
+  --red-bg: rgba(239, 68, 68, .18);
+  --toast-bg: #F3F5FB;
+  --toast-text: #0B0E17;
+  --hero-a: #12143A;
+  --hero-b: #2D2A8C;
+  --hero-c: #6D28D9;
+  --shadow: 0 10px 30px rgba(0, 0, 0, .35);
+}
+html[data-theme="light"] {
+  --ground: #F4F6FA;
+  --card: #FFFFFF;
+  --card-2: #F7F8FC;
+  --fill: #EEF1F7;
+  --line: #E2E7F0;
+  --text: #111827;
+  --quiet: #4B5565;
+  --faint: #6B7488;
+  --key: #2F6BFF;
+  --key-strong: #1F56E0;
+  --on-key: #FFFFFF;
+  --key-tint: #E8EEFF;
+  --key-tint-text: #1F44B8;
+  --green: #147A3D;
+  --green-bg: #E3F7EA;
+  --green-fill: #16A34A;
+  --amber: #8A4B00;
+  --amber-bg: #FFF1D6;
+  --red: #B42323;
+  --red-bg: #FDE7E7;
+  --toast-bg: #111827;
+  --toast-text: #FFFFFF;
+  --hero-a: #1D2678;
+  --hero-b: #3B4ED8;
+  --hero-c: #7C3AED;
+  --shadow: 0 10px 28px rgba(17, 24, 39, .08);
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; background: var(--ground); }
+body {
+  margin: 0;
+  background: var(--ground);
+  color: var(--text);
+  font-family: "Pretendard Variable", Pretendard, system-ui, -apple-system, "Segoe UI", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  font-variant-numeric: tabular-nums;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color .2s ease, color .2s ease;
+}
+button, select, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--key); outline-offset: 2px; }
+.icon { width: 18px; height: 18px; flex: none; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; display: inline-block; vertical-align: middle; }
+.icon.sm { width: 15px; height: 15px; }
+.icon.xs { width: 13px; height: 13px; }
+
+.app {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 16px 14px calc(40px + env(safe-area-inset-bottom));
+  display: grid;
+  gap: 14px;
+}
+@media (min-width: 720px) {
+  .app { padding: 22px 24px calc(44px + env(safe-area-inset-bottom)); gap: 16px; }
+}
+
+/* ---------- 상단 히어로 ---------- */
+.hero {
+  position: relative;
+  overflow: hidden;
+  min-width: 0;
+  border-radius: 24px;
+  padding: 20px 16px 16px;
+  color: #FFFFFF;
+  display: grid;
+  gap: 14px;
+  background:
+    radial-gradient(120% 140% at 100% 0%, rgba(236, 72, 153, .55) 0%, rgba(236, 72, 153, 0) 52%),
+    radial-gradient(110% 130% at 0% 100%, rgba(34, 211, 238, .38) 0%, rgba(34, 211, 238, 0) 55%),
+    linear-gradient(135deg, var(--hero-a) 0%, var(--hero-b) 48%, var(--hero-c) 100%);
+}
+.hero-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.hero-pills { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; min-width: 0; }
+.trust-pill {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 7px 12px; border-radius: 999px;
+  background: rgba(255, 255, 255, .95); color: #14532D;
+  font-size: 12.5px; font-weight: 700; letter-spacing: -.01em;
+}
+.trust-pill .icon { color: #16A34A; width: 15px; height: 15px; }
+.tag-pill {
+  padding: 7px 11px; border-radius: 999px;
+  background: rgba(255, 255, 255, .16); color: rgba(255, 255, 255, .94);
+  font-size: 12px; font-weight: 600; white-space: nowrap;
+}
+.theme-btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  min-height: 40px; padding: 0 13px;
+  border: 1px solid rgba(255, 255, 255, .28); border-radius: 999px;
+  background: rgba(255, 255, 255, .12); color: #FFFFFF;
+  font-size: 12.5px; font-weight: 700; white-space: nowrap;
+  transition: transform .12s ease-out, background-color .15s ease-out;
+}
+.theme-btn:active { transform: scale(.96); }
+.theme-btn[aria-pressed="true"] { background: rgba(255, 255, 255, .96); color: #1F2937; }
+.theme-btn .icon-sun { display: none; }
+.theme-btn[aria-pressed="true"] .icon-sun { display: inline-block; }
+.theme-btn[aria-pressed="true"] .icon-moon { display: none; }
+.hero-title { margin: 0; font-size: 29px; line-height: 1.12; font-weight: 800; letter-spacing: -.03em; text-wrap: balance; }
+.hero-sub { margin: 8px 0 0; font-size: 14px; line-height: 1.55; color: rgba(255, 255, 255, .88); max-width: 52ch; }
+.kpis { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.kpi { background: rgba(255, 255, 255, .14); border-radius: 16px; padding: 11px 12px; min-width: 0; }
+.kpi-num { font-size: 23px; font-weight: 800; line-height: 1.08; letter-spacing: -.02em; }
+.kpi-num small { font-size: 12px; font-weight: 600; color: rgba(255, 255, 255, .8); margin-left: 2px; }
+.kpi-num.time { font-size: 15px; line-height: 1.3; letter-spacing: -.01em; }
+.kpi-lbl { margin-top: 3px; font-size: 12px; line-height: 1.3; color: rgba(255, 255, 255, .86); }
+.hero-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; font-size: 12px; color: rgba(255, 255, 255, .84); }
+.hero-foot .dot-sep { opacity: .5; }
+.hero-foot strong { font-weight: 700; color: #FFFFFF; }
+@media (min-width: 600px) {
+  .kpis { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (min-width: 860px) {
+  .hero {
+    grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr);
+    grid-template-areas: "top top" "lead kpis";
+    align-items: center; column-gap: 28px; padding: 26px 28px;
+  }
+  .hero-top { grid-area: top; }
+  .hero-lead { grid-area: lead; }
+  .hero .kpis { grid-area: kpis; }
+  .hero-foot { grid-column: 1 / -1; }
+  .hero-title { font-size: 36px; }
+  .hero-sub { font-size: 15px; }
+}
+
+/* ---------- 검색·필터 ---------- */
+.card { background: var(--card); border-radius: 20px; padding: 16px; min-width: 0; border: 1px solid var(--line); }
+.controls { display: grid; gap: 12px; }
+.search-box { position: relative; }
+.search-box .search-ic { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--faint); pointer-events: none; }
+.search-input {
+  width: 100%; height: 48px; border: 0; border-radius: 14px;
+  background: var(--fill); color: var(--text); font-size: 16px;
+  padding: 0 68px 0 42px; outline: none; appearance: none; -webkit-appearance: none;
+}
+.search-input::placeholder { color: var(--faint); opacity: 1; }
+.search-input:focus-visible { box-shadow: 0 0 0 2px var(--key); outline: none; }
+.search-input::-webkit-search-cancel-button, .search-input::-webkit-search-decoration { -webkit-appearance: none; display: none; }
+.clear-btn {
+  position: absolute; right: 4px; top: 50%; transform: translateY(-50%);
+  height: 44px; min-width: 56px; padding: 0 10px; border: 0; border-radius: 10px;
+  background: transparent; color: var(--quiet); font-size: 13px; font-weight: 600;
+}
+.chips { display: flex; flex-wrap: wrap; gap: 8px; min-width: 0; }
+.chip {
+  display: inline-flex; align-items: center; gap: 7px; min-height: 44px; padding: 0 14px;
+  border: 0; border-radius: 999px; background: var(--fill); color: var(--text);
+  font-size: 14px; font-weight: 600; white-space: nowrap;
+  transition: transform .12s ease-out, background-color .15s ease-out, color .15s ease-out;
+}
+.chip:active { transform: scale(.97); }
+.chip .dot { width: 8px; height: 8px; border-radius: 50%; flex: none; }
+.chip .cnt { font-size: 12px; font-weight: 700; color: var(--quiet); }
+.chip[aria-pressed="true"] { background: var(--key); color: var(--on-key); }
+.chip[aria-pressed="true"] .cnt { color: rgba(255, 255, 255, .88); }
+.chip[aria-pressed="true"] .dot { box-shadow: 0 0 0 2px rgba(255, 255, 255, .6); }
+.chip .icon { width: 15px; height: 15px; }
+
+.toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; justify-content: space-between; }
+.game-select-wrap { position: relative; display: inline-flex; align-items: center; min-width: 0; max-width: 100%; }
+.game-select-wrap .icon { position: absolute; left: 12px; color: var(--quiet); pointer-events: none; }
+.game-select-wrap .chev { left: auto; right: 10px; }
+.game-select {
+  appearance: none; -webkit-appearance: none;
+  min-height: 44px; max-width: 210px; width: 100%;
+  padding: 0 32px 0 36px; border: 0; border-radius: 999px;
+  background: var(--fill); color: var(--text); font-size: 13.5px; font-weight: 600;
+  text-overflow: ellipsis; white-space: nowrap; overflow: hidden;
+}
+.seg { display: inline-flex; background: var(--fill); border-radius: 999px; padding: 3px; gap: 2px; min-width: 0; }
+.seg-btn {
+  min-height: 44px; padding: 0 12px; border: 0; border-radius: 999px;
+  background: transparent; color: var(--quiet); font-size: 13px; font-weight: 600; white-space: nowrap;
+  transition: transform .12s ease-out, background-color .15s ease-out, color .15s ease-out;
+}
+.seg-btn:active { transform: scale(.96); }
+.seg-btn[aria-pressed="true"] { background: var(--key); color: var(--on-key); }
+.result-count { margin-left: auto; font-size: 13px; font-weight: 600; color: var(--quiet); white-space: nowrap; }
+
+/* ---------- 게임별 접이식 묶음 ---------- */
+.groups { display: grid; gap: 12px; min-width: 0; }
+.group {
+  background: var(--card); border: 1px solid var(--line); border-radius: 20px; overflow: hidden; min-width: 0;
+}
+.group > summary {
+  list-style: none; cursor: pointer; display: flex; align-items: center; gap: 10px;
+  padding: 14px 16px; min-height: 56px; user-select: none;
+}
+.group > summary::-webkit-details-marker { display: none; }
+.group > summary:focus-visible { outline: 2px solid var(--key); outline-offset: -2px; border-radius: 20px; }
+.g-dot { width: 11px; height: 11px; border-radius: 50%; flex: none; }
+.g-name { font-size: 16px; font-weight: 800; letter-spacing: -.02em; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.g-badge {
+  display: inline-flex; align-items: center; padding: 4px 9px; border-radius: 999px;
+  background: var(--key-tint); color: var(--key-tint-text); font-size: 12px; font-weight: 800; white-space: nowrap; flex: none;
+}
+.g-badge.code { background: var(--green-bg); color: var(--green); }
+.g-badge.soon { background: var(--red-bg); color: var(--red); }
+.g-chev { width: 18px; height: 18px; color: var(--quiet); transition: transform .15s ease-out; flex: none; }
+.group[open] > summary .g-chev { transform: rotate(180deg); }
+.g-preview { margin-left: auto; font-size: 12px; color: var(--faint); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 38vw; }
+@media (max-width: 520px) { .g-preview { display: none; } }
+.cards { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; padding: 0 12px 12px; }
+@media (min-width: 780px) { .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; padding: 0 14px 14px; } }
+@media (min-width: 1180px) { .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+/* ---------- 카드 ---------- */
+.item {
+  background: var(--card-2); border: 1px solid var(--line); border-radius: 18px; padding: 14px;
+  display: flex; flex-direction: column; gap: 9px; min-width: 0;
+}
+.item-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.cat { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; color: var(--quiet); min-width: 0; white-space: nowrap; }
+.cat .dot { width: 8px; height: 8px; border-radius: 50%; flex: none; }
+.badge {
+  display: inline-flex; align-items: center; padding: 4px 9px; border-radius: 999px;
+  font-size: 12px; font-weight: 800; letter-spacing: -.01em; white-space: nowrap; flex: none;
+}
+.badge.hot { background: var(--red-bg); color: var(--red); }
+.badge.soon { background: var(--amber-bg); color: var(--amber); }
+.badge.calm, .badge.recur { background: var(--key-tint); color: var(--key-tint-text); }
+.badge.expired, .badge.nodate { background: var(--fill); color: var(--quiet); }
+.item-title { margin: 0; font-size: 16.5px; line-height: 1.32; font-weight: 700; letter-spacing: -.02em; text-wrap: balance; }
+.item-desc { margin: 0; font-size: 13.5px; line-height: 1.5; color: var(--quiet); }
+.item-desc .host { color: var(--text); font-weight: 600; }
+.reward {
+  margin: 0; display: flex; gap: 8px; align-items: flex-start; background: var(--fill);
+  border-radius: 12px; padding: 9px 11px; font-size: 13px; line-height: 1.45;
+}
+.reward-k { flex: none; font-size: 11.5px; font-weight: 800; color: var(--key-tint-text); margin-top: 1px; }
+.reward > span:last-child { min-width: 0; }
+.code-row { display: flex; align-items: center; gap: 8px; background: var(--fill); border-radius: 14px; padding: 7px 7px 7px 11px; min-width: 0; }
+.code-label { font-size: 11px; font-weight: 800; color: var(--quiet); flex: none; letter-spacing: -.01em; }
+.code {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 16px; font-weight: 800; letter-spacing: 0; color: var(--text); flex: 1; min-width: 0;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap; user-select: all; -webkit-user-select: all;
+  font-feature-settings: "zero" 0, "ss01" 0;
+}
+.copy-btn {
+  flex: none; display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+  min-height: 42px; min-width: 62px; padding: 0 12px; border: 0; border-radius: 11px;
+  background: var(--key); color: var(--on-key); font-size: 13px; font-weight: 800;
+  transition: transform .12s ease-out, background-color .15s ease-out;
+}
+.copy-btn:active { transform: scale(.96); }
+.copy-btn.copied { background: var(--green-fill); color: #FFFFFF; }
+.item-note { margin: 0; font-size: 12.5px; line-height: 1.45; color: var(--quiet); }
+.item-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 9px; font-size: 11.5px; color: var(--quiet); margin-top: auto; padding-top: 2px; }
+.verified-tag { display: inline-flex; align-items: center; gap: 4px; padding: 3px 8px; border-radius: 999px; background: var(--green-bg); color: var(--green); font-weight: 800; font-size: 11px; }
+.src-link { display: inline-flex; align-items: center; gap: 3px; color: var(--faint); text-decoration: none; font-weight: 600; }
+.src-link:hover { color: var(--text); }
+.actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.open-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; padding: 0 13px;
+  border-radius: 999px; background: var(--fill); color: var(--text); font-size: 13px; font-weight: 700; text-decoration: none;
+  transition: transform .12s ease-out, background-color .15s ease-out;
+}
+.open-btn:active { transform: scale(.97); }
+.claim-btn {
+  margin-left: auto; display: inline-flex; align-items: center; gap: 7px; min-height: 44px; padding: 0 13px;
+  border: 0; border-radius: 999px; background: var(--fill); color: var(--text); font-size: 13px; font-weight: 700;
+  transition: transform .12s ease-out, background-color .15s ease-out, color .15s ease-out;
+}
+.claim-btn:active { transform: scale(.97); }
+.claim-btn .box { width: 18px; height: 18px; border-radius: 6px; border: 1.5px solid var(--quiet); flex: none; display: inline-flex; align-items: center; justify-content: center; transition: background-color .15s ease-out, border-color .15s ease-out; }
+.claim-btn .box .icon { width: 13px; height: 13px; color: #FFFFFF; opacity: 0; stroke-width: 3; }
+.claim-btn.on { background: var(--green-bg); color: var(--green); }
+.claim-btn.on .box { background: var(--green-fill); border-color: var(--green-fill); }
+.claim-btn.on .box .icon { opacity: 1; }
+.item.done .item-title { color: var(--quiet); }
+.item.expired .item-title { color: var(--quiet); }
+.item.expired .badge.expired { color: var(--red); background: var(--red-bg); }
+
+/* ---------- 빈 상태·하단 안내 ---------- */
+.empty { padding: 36px 18px; text-align: center; display: grid; gap: 8px; justify-items: center; }
+.empty .icon { width: 28px; height: 28px; color: var(--faint); }
+.empty strong { font-size: 16px; }
+.empty p { margin: 0; font-size: 13.5px; color: var(--quiet); }
+.reset-btn { min-height: 44px; padding: 0 18px; border: 0; border-radius: 999px; background: var(--key); color: var(--on-key); font-weight: 700; font-size: 14px; margin-top: 6px; }
+.foot { min-width: 0; padding: 6px 8px 0; text-align: center; font-size: 12px; line-height: 1.6; color: var(--quiet); }
+.foot p { margin: 0; }
+.toast {
+  position: fixed; left: 50%; bottom: calc(22px + env(safe-area-inset-bottom)); transform: translate(-50%, 12px);
+  display: inline-flex; align-items: center; gap: 7px;
+  background: var(--toast-bg); color: var(--toast-text); padding: 11px 16px; border-radius: 999px;
+  font-size: 13.5px; font-weight: 600; box-shadow: var(--shadow); opacity: 0; pointer-events: none;
+  transition: opacity .18s ease-out, transform .18s ease-out; z-index: 50; max-width: calc(100vw - 32px); text-align: center;
+}
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+  <!-- Lucide-style inline icons (ISC) -->
+  <symbol id="i-check-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></symbol>
+  <symbol id="i-external" viewBox="0 0 24 24"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></symbol>
+  <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-gamepad" viewBox="0 0 24 24"><line x1="6" x2="10" y1="11" y2="11"/><line x1="8" x2="8" y1="9" y2="13"/><line x1="15" x2="15.01" y1="12" y2="12"/><line x1="18" x2="18.01" y1="10" y2="10"/><path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258-.007-.05-.011-.1-.017-.151A4 4 0 0 0 17.32 5z"/></symbol>
+  <symbol id="i-monitor" viewBox="0 0 24 24"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></symbol>
+  <symbol id="i-gift" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5"/></symbol>
+  <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></symbol>
+</svg>
+
+<div class="app">
+  <header class="hero">
+    <div class="hero-top">
+      <div class="hero-pills">
+        <span class="trust-pill"><svg class="icon" aria-hidden="true"><use href="#i-check-circle"></use></svg><span data-meta="checkedDate">2027-01-01</span>&nbsp;확인 · 교차 검증됨</span>
+        <span class="tag-pill">유명 게임 코드·보상</span>
+      </div>
+      <button type="button" class="theme-btn" id="themeBtn" aria-pressed="true" aria-label="라이트 모드로 전환">
+        <svg class="icon sm icon-moon" aria-hidden="true"><use href="#i-moon"></use></svg>
+        <svg class="icon sm icon-sun" aria-hidden="true"><use href="#i-sun"></use></svg>
+        <span id="themeLabel">다크</span>
+      </button>
+    </div>
+    <div class="hero-lead">
+      <h1 class="hero-title">루트탭 (LootTap)</h1>
+      <p class="hero-sub">공식 공지와 당일 검증 목록에서 교차 확인한 유명 게임 리딤코드·보상·경품만 모았어요. 복사하고 수령 체크하세요.</p>
+    </div>
+    <div class="kpis" id="stats">
+      <div class="kpi">
+        <div class="kpi-num"><span id="statGames">–</span><small>종</small></div>
+        <div class="kpi-lbl">지원 게임</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-num"><span id="statCodes">–</span><small>건</small></div>
+        <div class="kpi-lbl">활성 코드</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-num"><span id="statUrgent">–</span><small>건</small></div>
+        <div class="kpi-lbl">마감 임박(D-7)</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-num"><span id="statClaimed">–</span><small>건</small></div>
+        <div class="kpi-lbl">내가 수령한 항목</div>
+      </div>
+    </div>
+    <div class="hero-foot">
+      <span>마지막 자동 갱신 <strong id="lastUpdate">–</strong></span>
+      <span class="dot-sep">·</span>
+      <span id="updateMode">규칙 기반 파이프라인</span>
+      <span class="dot-sep">·</span>
+      <span id="dataSource">data/items.json</span>
+    </div>
+  </header>
+
+  <section class="card controls" aria-label="검색과 필터">
+    <div class="search-box">
+      <svg class="icon search-ic" aria-hidden="true"><use href="#i-search"></use></svg>
+      <input class="search-input" id="searchInput" type="search" inputmode="search" placeholder="코드·보상·게임 검색 (예: 원석, WYHY, 니케)" autocomplete="off" enterkeyhint="search" aria-label="코드·보상 검색">
+      <button type="button" class="clear-btn" id="clearBtn" hidden>지우기</button>
+    </div>
+    <div class="chips" id="catChips" role="group" aria-label="카테고리 필터"></div>
+    <div class="toolbar">
+      <div class="game-select-wrap">
+        <svg class="icon sm" aria-hidden="true"><use href="#i-gamepad"></use></svg>
+        <select class="game-select" id="gameSelect" aria-label="게임별 필터"></select>
+        <svg class="icon sm chev" aria-hidden="true"><use href="#i-chevron-down"></use></svg>
+      </div>
+      <div class="seg" id="viewSeg" role="group" aria-label="수령 상태 보기">
+        <button type="button" class="seg-btn" data-view="all" aria-pressed="true">전체</button>
+        <button type="button" class="seg-btn" data-view="hide" aria-pressed="false">완료 숨기기</button>
+        <button type="button" class="seg-btn" data-view="done" aria-pressed="false">완료만 보기</button>
+      </div>
+      <span class="result-count" id="resultCount" aria-live="polite"></span>
+    </div>
+  </section>
+
+  <main id="list" class="groups"></main>
+
+  <div class="card empty" id="empty" hidden>
+    <svg class="icon" aria-hidden="true"><use href="#i-search"></use></svg>
+    <strong>조건에 맞는 항목이 없어요</strong>
+    <p>검색어나 필터를 바꿔 보세요.</p>
+    <button type="button" class="reset-btn" id="resetBtn">전체로 되돌리기</button>
+  </div>
+
+  <footer class="foot">
+    <p id="footNote">루트탭 (LootTap) — 교차 검증된 무료 게임 코드·보상·경품 모음 · 개인정보 없음</p>
+  </footer>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* ============================================================
+   0) 데이터 — data/items.json을 불러오고 실패하면 내장 fallback 사용
+   ============================================================ */
+const FALLBACK_META = {"siteName": "루트탭 (LootTap)", "schemaVersion": 1, "updatedAt": "2027-01-01T16:40:00+09:00", "checkedDate": "2027-01-01", "mode": "rules", "generator": "scripts/update_codes.py", "count": 68, "codeCount": 53, "games": ["afkjourney", "baseballgo", "brawlstars", "butcherhero", "clashroyale", "cookierun-kingdom", "eversoul", "genshin", "nikke", "roblox", "starrail", "valorant", "wuwa", "zzz"]};
+const FALLBACK_ITEMS = [
+{"id":"bs-brawli-day","game":"brawlstars","gameName":"브롤스타즈","category":"gamecode","cat":"brawlstars","title":"브롤리데이 핀","desc":"QR·공식 보상 링크로 받는 브롤리데이 한정 핀","host":null,"prize":null,"reward":"브롤리데이 한정 핀","code":null,"codeLabel":null,"url":null,"urlLabel":null,"deadline":null,"expires":null,"dday":null,"deadlineNote":"종료일 미발표","recurring":null,"status":"active","note":null,"sourceUrl":null,"verifiedAt":"2027-01-01","verifiedDate":"2027-01-01","checked":"2027-01-01","tags":["brawlstars","gamecode","legacy"]},
+{"id":"bs-season57-gems","game":"brawlstars","gameName":"브롤스타즈","category":"gamecode","cat":"brawlstars","title":"시즌 57 무료 보석 10개","desc":"슈퍼셀 스토어에 로그인하면 받는 시즌 무료 보상","host":null,"prize":null,"reward":"보석 10개","code":null,"codeLabel":null,"url":"https://store.supercell.com","urlLabel":"슈퍼셀 스토어","deadline":"2027-01-07","expires":"2027-01-07","dday":null,"deadlineNote":null,"recurring":null,"status":"active","note":null,"sourceUrl":"https://store.supercell.com","verifiedAt":"2027-01-01","verifiedDate":"2027-01-01","checked":"2027-01-01","tags":["brawlstars","gamecode","legacy"]},
+{"id":"bs-homescreen-gems","game":"brawlstars","gameName":"브롤스타즈","category":"gamecode","cat":"brawlstars","title":"홈 화면 추가 보석 20개","desc":"슈퍼셀 스토어를 홈 화면에 추가하면 주는 보석 선물","host":null,"prize":null,"reward":"보석 20개","code":null,"codeLabel":null,"url":"https://store.supercell.com","urlLabel":"슈퍼셀 스토어","deadline":null,"expires":null,"dday":null,"deadlineNote":"기한 미표기","recurring":null,"status":"active","note":null,"sourceUrl":"https://store.supercell.com","verifiedAt":"2027-01-01","verifiedDate":"2027-01-01","checked":"2027-01-01","tags":["brawlstars","gamecode","legacy"]},
+{"id":"bs-brawlpass-plus","game":"brawlstars","gameName":"브롤스타즈","category":"gamecode","cat":"brawlstars","title":"무료 브롤 패스 플러스","desc":"로비 티켓 #BPAssemble로 참여하는 무료 브롤 패스 플러스","host":null,"prize":null,"reward":"무료 브롤 패스 플러스(또는 대체 보상)","code":"#BPAssemble","codeLabel":"로비 티켓","url":null,"urlLabel":null,"deadline":"2027-01-07T17:00","expires":"2027-01-07T17:00","dday":null,"deadlineNote":null,"recurring":null,"status":"active","note":null,"sourceUrl":null,"verifiedAt":"2027-01-01","verifiedDate":"2027-01-01","checked":"2027-01-01","tags":["brawlstars","gamecode","legacy"]},
+{"id":"bs-daily-gift","game":"brawlstars","gameName":"브롤스타즈","category":"gamecode","cat":"brawlstars","title":"일일 스토어 선물","desc":"매일 오후 5시에 새로 열리는 무료 선물","host":null,"prize":null,"reward":"매일 무료 선물","code":null,"codeLabel":null,"url":"https://store.supercell.com","urlLabel":"슈퍼셀 스토어","deadline":null,"expires":null,"dday":null,"deadlineNote":null,"recurring":"매일 17:00 갱신","status":"active","note":null,"sourceUrl":"https://store.supercell.com","verifiedAt":"2027-01-01","verifiedDate":"2027-01-01","checked":"2027-01-01","tags":["brawlstars","gamecode","legacy"]},
+{"id":"cr-knight-emote","game":"clashroyale","gameName":"클래시 로얄","category":"gamecode","cat":"clashroyale","title":"Knight Thumbs Up Emote","desc":"TV Royale 시즌 91 무료 이모트","host":null,"prize":null,"reward":"Knight Thumbs Up 이모트","code":null,"codeLabel":null,"url":null,"urlLabel":null,"deadline":null,"expires":null,"dday":null,"deadlineNote":"종료일 미발표","recurring":null,"status":"active","note":null,"sourceUrl":null,"verifiedAt":"2027-01-01","verifiedDate":"2027-01-01","checked":"2027-01-01","tags":["clashroyale","gamecode","legacy"]},
+{"id":"cr-2star-lucky-box","game":"clashroyale","gameName":"클래시 로얄","category":"gamecode","cat":"clashroyale","title":"2성 매직 럭키 박스","desc":"웹 스토어 보너스 트랙에서 받는 무료 보상","host":null,"prize":null,"reward":"2성 매직 럭키 박스","code":null,"codeLabel":null,"url":"https://store.supercell.com","urlLabel":"슈퍼셀 스토어","deadline":"2027-01-04","expires":"2027-01-04","dday":null,"deadlineNote":null,"recurring":null,"status":"active","note":null,"sourceUrl":"https://store.supercell.com","verifiedAt":"2027-01-01","verifiedDate":"2027-01-01","checked":"2027-01-01","tags":["clashroyale","gamecode","legacy"]},
+{"id":"cr-snitch-rat-emote","game":"clashroyale","gameName":"클래시 로얄","category":"gamecode","cat":"clashroyale","title":"Snitch Rat Emote","desc":"기간 한정 무료 이모트","host":null,"prize":null,"reward":"Snitch Rat 이모트","code":null,"codeLabel":null,"url":null,"urlLabel":null,"deadline":"2027-01-31","expires":"2027-01-31","dday":null,"deadlineNote":null,"recurring":null,"status":"active","note":null,"sourceUrl":null,"verifiedAt":"2027-01-01","verifiedDate":"2027-01-01","checked":"2027-01-01","tags":["clashroyale","gamecode","legacy"]},
+{"id":"cr-daily-gift","game":"clashroyale","gameName":"클래시 로얄","category":"gamecode","cat":"clashroyale","title":"일일 스토어 무료 선물","desc":"매일 오후 5시에 새로 열리는 무료 선물","host":null,"prize":null,"reward":"매일 무료 선물","code":null,"codeLabel":null,"url":"https://store.supercell.com","urlLabel":"슈퍼셀 스토어","deadline":null,"expires":null,"dday":null,"deadlineNote":null,"recurring":"매일 17:00 갱신","status":"active","note":null,"sourceUrl":"https://store.supercell.com","verifiedAt":"2027-01-01","verifiedDate":"2027-01-01","checked":"2027-01-01","tags":["clashroyale","gamecode","legacy"]},
+{"id":"val-shard-exchange","game":"valorant","gameName":"발로란트","category":"pcconsole","cat":"valorant","title":"VAL조각 교환소","desc":"확정 보상·마우스패드 등 남은 VAL조각 모두 교환 — 시즌 최종 마감","host":null,"prize":null,"reward":"VAL조각 확정 보상·마우스패드 교환","code":null,"codeLabel":null,"url":"https://events.kr.riotgames.com/2026valpcb","urlLabel":"발로란트 이벤트","deadline":"2027-01-05T23:59","expires":"2027-01-05T23:59","dday":null,"deadlineNote":null,"recurring":null,"status":"active","note":"마감 후 당첨자 일괄 안내","sourceUrl":"https://events.kr.riotgames.com/2026valpcb","verifiedAt":"2027-01-01","verifiedDate":"2027-01-01","checked":"2027-01-01","tags":["valorant","pcconsole","legacy"]},
+{"id":"val-jan-pcbang","game":"valorant","gameName":"발로란트","category":"pcconsole","cat":"valorant","title":"1월 PC방 무료 혜택 이벤트","desc":"모든 요원 무료 · 경험치 20% 부스트 · 무료 스킨 6종 (12/31~1/29)","host":null,"prize":null,"reward":"모든 요원 무료 · 경험치 20% 부스트 · 스킨 6종","code":null,"codeLabel":null,"url":"https://playvalorant.com/ko-kr/news/","urlLabel":"발로란트 공식 소식","deadline":"2027-01-29","expires":"2027-01-29","dday":null,"deadlineNote":null,"recurring":null,"status":"active","note":null,"sourceUrl":"https://playvalorant.com/ko-kr/news/","verifiedAt":"2027-01-01","verifiedDate":"2027-01-01","checked":"2027-01-01","tags":["valorant","pcconsole","legacy"]},
+{"id":"bh-wyhy","game":"butcherhero","gameName":"버쳐히어로","category":"gamecode","cat":"butcherhero","title":"WYHY","desc":"버쳐히어로 프로모 코드 · 실사용 적용 확인(2026-12-31)","host":null,"prize":null,"reward":"프로모 보상(게임 내 확인)","code":"WYHY","codeLabel":"프로모 코드","url":"https://hub.butcherhero.org","urlLabel":"공식 허브","deadline":null,"expires":null,"dday":null,"deadlineNote":"종료일 미발표","recurring":null,"status":"active","note":null,"sourceUrl":"https://hub.butcherhero.org","verifiedAt":"2027-01-01","verifiedDate":"2027-01-01","checked":"2027-01-01","tags":["butcherhero","gamecode","legacy"]},
+{"id":"prize-kca-media77","game":"prize-events","gameName":"무료 경품·이벤트","category":"prize","cat":"prize-events","title":"《미디어 이슈&트렌드》 77호 퀴즈 이벤트","desc":"77호 현장리포트 읽고 빈칸 퀴즈 맞히기","host":"한국방송통신전파진흥원(KCA)","prize":"메가MGC커피 아메리카노 100명","reward":"메가MGC커피 아메리카노 100명","code":null,"codeLabel":null,"url":"https://form.naver.com/response/6WbAiHeF2vl","urlLabel":"응모 폼","deadline":"2027-01-31","expires":"2027-01-31","dday":null,"deadlineNote":null,"recurring":null,"status":"active","note":"발표: 《미디어 이슈&트렌드》 78호 웹진","sourceUrl":"https://form.naver.com/response/6WbAiHeF2vl","verifiedAt":"2027-01-01","verifiedDate":"2027-01-01","checked":"2027-01-01","tags":["prize-events","prize","legacy","prize"]},
+{"id":"prize-gangseo-quiz","game":"prize-events","gameName":"무료 경품·이벤트","category":"prize","cat":"prize-events","title":"2026년 12월 강서구보 퀴즈 이벤트","desc":"강서구보 4면 기사 읽고 3글자 빈칸 맞히기","host":"부산광역시 강서구","prize":"모바일 상품권 2만원권 10명","reward":"모바일 상품권 2만원권 10명","code":null,"codeLabel":null,"url":"https://docs.google.com/forms/d/e/1FAIpQLScQIb6UnN71x2AaC_bdk8o-SW1N5t51p1eZ_8JB7hKQ-wY2rw/viewform","urlLabel":"응모 폼","deadline":"2027-01-10","expires":"2027-01-10","dday":null,"deadlineNote":null,"recurring":null,"status":"active","note":"발표: 2027년 1월호 강서구보","sourceUrl":"https://docs.google.com/forms/d/e/1FAIpQLScQIb6UnN71x2AaC_bdk8o-SW1N5t51p1eZ_8JB7hKQ-wY2rw/viewform","verifiedAt":"2027-01-01","verifiedDate":"2027-01-01","checked":"2027-01-01","tags":["prize-events","prize","legacy","prize"]},
+{"id":"prize-kyowon-winter","game":"prize-events","gameName":"무료 경품·이벤트","category":"prize","cat":"prize-events","title":"겨울독서 이벤트 — 비밀 암호를 찾아라!","desc":"도서 검색 결과 숫자 세 개로 비밀 암호 완성하기","host":"교원 빨간펜","prize":"도미노 피자+콜라 10명 · 투썸 스트로베리 초코 생크림 5명 · 스타벅스 카페라떼 20명 (총 35명)","reward":"도미노 피자+콜라 10명 · 투썸 스트로베리 초코 생크림 5명 · 스타벅스 카페라떼 20명 (총 35명)","code":null,"codeLabel":null,"url":"https://www.kyowonedu.com/KEP/EVT/2026/WINTERCODE.jsp","urlLabel":"이벤트 페이지","deadline":"2027-01-10","expires":"2027-01-10","dday":null,"deadlineNote":null,"recurring":null,"status":"active","note":"발표 2027-01-20 · 경품 발송 2027-01-29","sourceUrl":"https://www.kyowonedu.com/KEP/EVT/2026/WINTERCODE.jsp","verifiedAt":"2027-01-01","verifiedDate":"2027-01-01","checked":"2027-01-01","tags":["prize-events","prize","legacy","prize"]},
+{"id":"prize-independence-timeline","game":"prize-events","gameName":"무료 경품·이벤트","category":"prize","cat":"prize-events","title":"독립기념관 웹진 442호 「독립 타임라인을 맞혀라!」","desc":"역사 사건 세 개를 시간 순서대로 줄 세우는 퀴즈","host":"독립기념관","prize":"커피 기프티콘 10명","reward":"커피 기프티콘 10명","code":null,"codeLabel":null,"url":"https://form.naver.com/response/JF5JNqldAvq","urlLabel":"응모 폼","deadline":"2027-01-22T23:30","expires":"2027-01-22T23:30","dday":null,"deadlineNote":null,"recurring":null,"status":"active","note":"발표 2027-01-25","sourceUrl":"https://form.naver.com/response/JF5JNqldAvq","verifiedAt":"2027-01-01","verifiedDate":"2027-01-01","checked":"2027-01-01","tags":["prize-events","prize","legacy","prize"]},
+{"id":"prize-programmers-ai-campus","game":"prize-events","gameName":"무료 경품·이벤트","category":"prize","cat":"prize-events","title":"AI 캠퍼스 오픈 이벤트: 프로그래머스와 역량(羊) 키우기","desc":"AI 역량에 관한 3문항 응답 이벤트","host":"프로그래머스","prize":"배달의민족 5만 원 상품권 3명 · 투썸플레이스 아메리카노 10명 · 참여자 전원 취업 포트폴리오 가이드","reward":"배달의민족 5만 원 상품권 3명 · 투썸플레이스 아메리카노 10명 · 참여자 전원 취업 포트폴리오 가이드","code":null,"codeLabel":null,"url":"https://docs.google.com/forms/d/e/1FAIpQLScaT_mHxue-dUsG5zFV1b34nrAZHP5shSD8Sxtz64C3DDU-IA/viewform","urlLabel":"응모 폼","deadline":"2027-01-10T23:59","expires":"2027-01-10T23:59","dday":null,"deadlineNote":null,"recurring":null,"status":"active","note":"발표: 당첨자 개별 안내","sourceUrl":"https://docs.google.com/forms/d/e/1FAIpQLScaT_mHxue-dUsG5zFV1b34nrAZHP5shSD8Sxtz64C3DDU-IA/viewform","verifiedAt":"2027-01-01","verifiedDate":"2027-01-01","checked":"2027-01-01","tags":["prize-events","prize","legacy","prize"]},
+{"id":"gen-tsaritsa","game":"genshin","gameName":"원신","category":"gamecode","cat":"genshin","title":"원신 EP 「And the Snow Falls」 리딤코드","desc":"스페셜 EP 공개 기념 공식 리딤코드","host":null,"prize":null,"reward":"원석 30 · 모라 20,000 · 영웅의 경험 2","code":"TSARITSA","codeLabel":"리딤코드","url":"https://genshin.hoyoverse.com/ko/gift?code=TSARITSA","urlLabel":"원신 리딤 페이지","deadline":"2027-01-31T01:00","expires":"2027-01-31T01:00","dday":null,"deadlineNote":null,"recurring":null,"status":"active","note":"공식 공개 코드 · 2027-01-31 01:00(KST) 만료","sourceUrl":"https://chchwiki.com/genshin/codes/","verifiedAt":"2027-01-01","verifiedDate":"2027-01-01","checked":"2027-01-01","tags":["genshin","gamecode","hoyoverse"]},
+{"id":"gen-tsaritsas-call","game":"genshin","gameName":"원신","category":"gamecode","cat":"genshin","title":"차르차의 외침 공식 리딤코드","desc":"원신 7.2 공식 공개 리딤코드","host":null,"prize":null,"reward":"원석 40 · 모라 20,000 · 영웅의 경험 3","code":"TsaritsasCallToArms","codeLabel":"리딤코드","url":"https://genshin.hoyoverse.com/ko/gift?code=TsaritsasCallToArms","urlLabel":"원신 리딤 페이지","deadline":"2027-01-16T00:59","expires":"2027-01-16T00:59","dday":null,"deadlineNote":null,"recurring":null,"status":"active","note":"공식 공개 코드 · 2027-01-16 00:59(KST) 만료","sourceUrl":"https://chchwiki.com/genshin/codes/","verifiedAt":"2027-01-01","verifiedDate":"2027-01-01","checked":"2027-01-01","tags":["genshin","gamecode","hoyoverse"]},
+{"id":"gen-happynewyear","game":"genshin","gameName":"원신","category":"gamecode","cat":"genshin","title":"새해 선물 공식 리딤코드","desc":"HoYoverse 새해 이벤트 공식 리딤코드","host":null,"prize":null,"reward":"모라 20,000 · 영웅의 경험 3 · 새해 요리 5종","code":"HAPPYNEWYEAR","codeLabel":"리딤코드","url":"https://genshin.hoyoverse.com/ko/gift?code=HAPPYNEWYEAR","urlLabel":"원신 리딤 페이지","deadline":"2027-01-10T01:00","expires":"2027-01-10T01:00","dday":null,"deadlineNote":null,"recurring":null,"status":"active","note":"2027-01-10 01:00(KST) 만료","sourceUrl":"https://chchwiki.com/genshin/codes/","verifiedAt":"2027-01-01","verifiedDate":"2027-01-01","checked":"2027-01-01","tags":["genshin","gamecode","hoyoverse"]},
+{"id":"gen-anastasya","game":"genshin","gameName":"원신","category":"gamecode","cat":"genshin","title":"ANASTASYA 공식 리딤코드","desc":"공식 공개 리딤코드","host":null,"prize":null,"reward":"모라 20,000 · 영웅의 경험 2 · 정제용 마법 광물 2","code":"ANASTASYA","codeLabel":"리딤코드","url":"https://genshin.hoyoverse.com/ko/gift?code=ANASTASYA","urlLabel":"원신 리딤 페이지","deadline":"2027-02-03T01:00","expires":"2027-02-03T01:00","dday":null,"deadlineNote":null,"recurring":null,"status":"active","note":null,"sourceUrl":"https://chchwiki.com/genshin/codes/","verifiedAt":"2027-01-01","verifiedDate":"2027-01-01","checked":"2027-01-01","tags":["genshin","gamecode","hoyoverse"]},
+{"id":"gen-bddxll","game":"genshin","gameName":"원신","category":"gamecode","cat":"genshin","title":"원석 60 리딤코드 (BDDXLL2RKD9S)","desc":"여러 사이트에서 교차 확인된 원석 60 코드","host":null,"prize":null,"reward":"원석 60 · 모험가의 경험 5","code":"BDDXLL2RKD9S","codeLabel":"리딤코드","url":"https://genshin.hoyoverse.com/ko/gift?code=BDDXLL2RKD9S","urlLabel":"원신 리딤 페이지","deadline":null,"expires":null,"dday":null,"deadlineNote":"종료일 미발표","recurring":null,"status":"active","note":"종료일 미공지 · 조기 종료 가능","sourceUrl":"https://chchwiki.com/genshin/codes/","verifiedAt":"2027-01-01","verifiedDate":"2027-01-01","checked":"2027-01-01","tags":["genshin","gamecode","hoyoverse"]},
+{"id":"gen-qyjwfb","game":"genshin","gameName":"원신","category":"gamecode","cat":"genshin","title":"원석 60 리딤코드 (QYJWFB784MFL)","desc":"여러 사이트에서 교차 확인된 원석 60 코드","host":null,"prize":null,"reward":"원석 60 · 모험가의 경험 5","code":"QYJWFB784MFL","codeLabel":"리딤코드","url":"https://genshin.hoyoverse.com/ko/gift?code=QYJWFB784MFL","urlLabel":"원신 리딤 페이지","deadline":null,"expires":null,"dday":null,"deadlineNote":"종료일 미발표","recurring":null,"status":"active","note":"종료일 미공지 · 조기 종료 가능","sourceUrl":"https://chchwiki.com/genshin/codes/","verifiedAt":"2027-01-01","verifiedDate":"2027-01-01","checked":"2027-01-01","tags":["genshin","gamecode","hoyoverse"]},
+{"id":"gen-ulbbs","game":"genshin","gameName":"원신","category":"gamecode","cat":"genshin","title":"육성 재료 리딤코드 (ULBBS93Q1I7R)","desc":"교차 확인된 재료 리딤코드","host":null,"prize":null,"reward":"모라 10,000 · 모험가의 경험 10 · 정제용 광물 5 · 생선 볶음면 5 · 절운고추 치킨 5","code":"ULBBS93Q1I7R","codeLabel":"리딤코드","url":"https://genshin.hoyoverse.com/ko/gift?code=ULBBS93Q1I7R","urlLabel":"원신 리딤 페이지","deadline":null,"expires":null,"dday":null,"deadlineNote":"종료일 미발표","recurring":null,"status":"active","note":null,"sourceUrl":"https://chchwiki.com/genshin/codes/","verifiedAt":"2027-01-01","verifiedDate":"2027-01-01","checked":"2027-01-01","tags":["genshin","gamecode","hoyoverse"]},
+{"id":"gen-among-snezhnaya","game":"genshin","gameName":"원신","category":"gamecode","cat":"genshin","title":"AmongSnezhnaya 리딤코드","desc":"교차 확인된 리딤코드","host":null,"prize":null,"reward":"모라 20,000 · 영웅의 경험 3 · 얼음구스베리 아이스크림 1 · 민트 젤리 1","code":"AmongSnezhnaya","codeLabel":"리딤코드","url":"https://genshin.hoyoverse.com/ko/gift?code=AmongSnezhnaya","urlLabel":"원신 리딤 페이지","deadline":null,"expires":null,"dday":null,"deadlineNote":"종료일 미발표","recurring":null,"status":"active","note":null,"sourceUrl":"https://chchwiki.com/genshin/codes/","verifiedAt":"2027-01-01","verifiedDate":"2027-01-01","checked":"2027-01-01","tags":["genshin","gamecode","hoyoverse"]},
+{"id":"gen-gs73xoqotq","game":"genshin","gameName":"원신","category":"gamecode","cat":"genshin","title":"육성 재료 리딤코드 (GS73XOQOTQ)","desc":"교차 확인된 재료 리딤코드","host":null,"prize":null,"reward":"모라 30,000 · 영웅의 경험 3 · 정제용 마법 광물 5","code":"GS73XOQOTQ","codeLabel":"리딤코드","url":"https://genshin.hoyoverse.com/ko/gift?code=GS73XOQOTQ","urlLabel":"원신 리딤 페이지","deadline":null,"expires":null,"dday":null,"deadlineNote":"종료일 미발표","recurring":null,"status":"active","note":"GS73XIABBB와 동일 보상 · 계정당 둘 중 하나만 사용 가능","sourceUrl":"https://chchwiki.com/genshin/codes/","verifiedAt":"2027-01-01","verifiedDate":"2027-01-01","checked":"2027-01-01","tags":["genshin","gamecode","hoyoverse"]},
+{"id":"gen-gs73xiabbb","game":"genshin","gameName":"원신","category":"gamecode","cat":"genshin","title":"육성 재료 리딤코드 (GS73XIABBB)","desc":"교차 확인된 재료 리딤코드","host":null,"prize":null,"reward":"모라 30,000 · 영웅의 경험 3 · 정제용 마법 광물 5","code":"GS73XIABBB","codeLabel":"리딤코드","url":"https://genshin.hoyoverse.com/ko/gift?code=GS73XIABBB","urlLabel":"원신 리딤 페이지","deadline":null,"expires":null,"dday":null,"deadlineNote":"종료일 미발표","recurring":null,"status":"active","note":"GS73XOQOTQ와 동일 보상 · 계정당 둘 중 하나만 사용 가능","sourceUrl":"https://chchwiki.com/genshin/codes/","verifiedAt":"2027-01-01","verifiedDate":"2027-01-01","checked":"2027-01-01","tags":["genshin","gamecode","hoyoverse"]},
+{"id":"hsr-starrail-zzzero","game":"starrail","gameName":"붕괴: 스타레일","category":"gamecode","cat":"starrail","title":"젠레스 존 제로 콜라보 리딤코드","desc":"젠레스 존 제로 콜라보 기념 공식 리딤코드","host":null,"prize":null,"reward":"여행 가이드 3 · 푹신한 다기능 응원봉 2","code":"STARRAILZZZERO","codeLabel":"리딤코드","url":"https://hsr.hoyoverse.com/gift?code=STARRAILZZZERO","urlLabel":"스타레일 리딤 페이지","deadline":null,"expires":null,"dday":null,"deadlineNote":"종료일 미발표","recurring":null,"status":"active","note":null,"sourceUrl":"https://chchwiki.com/starrail/codes/","verifiedAt":"2027-01-01","verifiedDate":"2027-01-01","checked":"2027-01-01","tags":["starrail","gamecode","hoyoverse"]},
+{"id":"hsr-5a5vam","game":"starrail","gameName":"붕괴: 스타레일","category":"gamecode","cat":"starrail","title":"성옥 50 리딤코드 (5A5VAMGNBAV3)","desc":"12/24 공개 공식 리딤코드","host":null,"prize":null,"reward":"성옥 50 · 신용 포인트 10,000","code":"5A5VAMGNBAV3","codeLabel":"리딤코드","url":"https://hsr.hoyoverse.com/gift?code=5A5VAMGNBAV3","urlLabel":"스타레일 리딤 페이지","deadline":null,"expires":null,"dday":null,"deadlineNote":"종료일 미발표","recurring":null,"status":"active","note":null,"sourceUrl":"https://chchwiki.com/starrail/codes/","verifiedAt":"2027-01-01","verifiedDate":"2027-01-01","checked":"2027-01-01","tags":["starrail","gamecode","hoyoverse"]},
+{"id":"hsr-starrailgift","game":"starrail","gameName":"붕괴: 스타레일","category":"gamecode","cat":"starrail","title":"스타레일 기프트 상시 코드","desc":"상시 사용 가능한 입문 리딤코드","host":null,"prize":null,"reward":"성옥 50 · 신용 포인트 10,000 · 여행 가이드 2 · 해피 워터 5","code":"STARRAILGIFT","codeLabel":"리딤코드","url":"https://hsr.hoyoverse.com/gift?code=STARRAILGIFT","urlLabel":"스타레일 리딤 페이지","deadline":null,"expires":null,"dday":null,"deadlineNote":null,"recurring":null,"status":"active","note":"상시 코드","sourceUrl":"https://chchwiki.com/starrail/codes/","verifiedAt":"2027-01-01","verifiedDate":"2027-01-01","checked":"2027-01-01","tags":["starrail","gamecode","hoyoverse"]},
+{"id":"hsr-omega","game":"starrail","gameName":"붕괴: 스타레일","category":"gamecode","cat":"starrail","title":"성옥 60 + 연료 1 (OMEGA)","desc":"상시 사용 가능한 리딤코드","host":null,"prize":null,"reward":"성옥 60 · 연료 1","code":"OMEGA","codeLabel":"리딤코드","url":"https://hsr.hoyoverse.com/gift?code=OMEGA","urlLabel":"스타레일 리딤 페이지","deadline":null,"expires":null,"dday":null,"deadlineNote":null,"recurring":null,"status":"active","note":"상시 코드","sourceUrl":"https://chchwiki.com/starrail/codes/","verifiedAt":"2027-01-01","verifiedDate":"2027-01-01","checked":"2027-01-01","tags":["starrail","gamecode","hoyoverse"]},
+{"id":"hsr-creationnymph","game":"starrail","gameName":"붕괴: 스타레일","category":"gamecode","cat":"starrail","title":"성옥 60 + 연료 1 (CREATIONNYMPH)","desc":"상시 사용 가능한 리딤코드","host":null,"prize":null,"reward":"성옥 60 · 연료 1","code":"CREATIONNYMPH","codeLabel":"리딤코드","url":"https://hsr.hoyoverse.com/gift?code=CREATIONNYMPH","urlLabel":"스타레일 리딤 페이지","deadline":null,"expires":null,"dday":null,"deadlineNote":null,"recurring":null,"status":"active","note":"상시 코드","sourceUrl":"https://chchwiki.com/starrail/codes/","verifiedAt":"2027-01-01","verifiedDate":"2027-01-01","checked":"2027-01-01","tags":["starrail","gamecode","hoyoverse"]},
+{"id":"hsr-farewell","game":"starrail","gameName":"붕괴: 스타레일","category":"gamecode","cat":"starrail","title":"성옥 60 + 연료 1 (FAREWELL)","desc":"상시 사용 가능한 리딤코드","host":null,"prize":null,"reward":"성옥 60 · 연료 1","code":"FAREWELL","codeLabel":"리딤코드","url":"https://hsr.hoyoverse.com/gift?code=FAREWELL","urlLabel":"스타레일 리딤 페이지","deadline":null,"expires":null,"dday":null,"deadlineNote":null,"recurring":null,"status":"active","note":"상시 코드","sourceUrl":"https://chchwiki.com/starrail/codes/","verifiedAt":"2027-01-01","verifiedDate":"2027-01-01","checked":"2027-01-01","tags":["starrail","gamecode","hoyoverse"]},
+{"id":"hsr-ifyouarereadingthis","game":"starrail","gameName":"붕괴: 스타레일","category":"gamecode","cat":"starrail","title":"성옥 60 + 연료 1 (IFYOUAREREADINGTHIS)","desc":"상시 사용 가능한 리딤코드","host":null,"prize":null,"reward":"성옥 60 · 연료 1","code":"IFYOUAREREADINGTHIS","codeLabel":"리딤코드","url":"https://hsr.hoyoverse.com/gift?code=IFYOUAREREADINGTHIS","urlLabel":"스타레일 리딤 페이지","deadline":null,"expires":null,"dday":null,"deadlineNote":null,"recurring":null,"status":"active","note":"상시 코드","sourceUrl":"https://chchwiki.com/starrail/codes/","verifiedAt":"2027-01-01","verifiedDate":"2027-01-01","checked":"2027-01-01","tags":["starrail","gamecode","hoyoverse"]},
+{"id":"hsr-5s6zhr","game":"starrail","gameName":"붕괴: 스타레일","category":"gamecode","cat":"starrail","title":"성옥 60 리딤코드 (5S6ZHRWTDNJB)","desc":"교차 확인된 성옥 리딤코드","host":null,"prize":null,"reward":"성옥 60","code":"5S6ZHRWTDNJB","codeLabel":"리딤코드","url":"https://hsr.hoyoverse.com/gift?code=5S6ZHRWTDNJB","urlLabel":"스타레일 리딤 페이지","deadline":null,"expires":null,"dday":null,"deadlineNote":"종료일 미발표","recurring":null,"status":"active","note":"일부 목록은 만료로 분류 · 조기 종료 가능","sourceUrl":"https://chchwiki.com/starrail/codes/","verifiedAt":"2027-01-01","verifiedDate":"2027-01-01","checked":"2027-01-01","tags":["starrail","gamecode","hoyoverse"]},
+{"id":"hsr-4tksx","game":"starrail","gameName":"붕괴: 스타레일","category":"gamecode","cat":"starrail","title":"성옥 30 + 육성 재료 (4TKSX77Y58QK)","desc":"교차 확인된 리딤코드","host":null,"prize":null,"reward":"성옥 30 · 여행 가이드 3 · 정제한 에테르 5 · 잃어버린 금 조각 4 · 신용 포인트 20,000","code":"4TKSX77Y58QK","codeLabel":"리딤코드","url":"https://hsr.hoyoverse.com/gift?code=4TKSX77Y58QK","urlLabel":"스타레일 리딤 페이지","deadline":null,"expires":null,"dday":null,"deadlineNote":"종료일 미발표","recurring":null,"status":"active","note":"일부 목록은 만료로 분류 · 조기 종료 가능","sourceUrl":"https://chchwiki.com/starrail/codes/","verifiedAt":"2027-01-01","verifiedDate":"2027-01-01","checked":"2027-01-01","tags":["starrail","gamecode","hoyoverse"]},
+{"id":"hsr-dslspn","game":"starrail","gameName":"붕괴: 스타레일","category":"gamecode","cat":"starrail","title":"성옥 50 리딤코드 (DSLSPNBREASP)","desc":"교차 확인된 성옥 리딤코드","host":null,"prize":null,"reward":"성옥 50 · 신용 포인트 10,000","code":"DSLSPNBREASP","codeLabel":"리딤코드","url":"https://hsr.hoyoverse.com/gift?code=DSLSPNBREASP","urlLabel":"스타레일 리딤 페이지","deadline":null,"expires":null,"dday":null,"deadlineNote":"종료일 미발표","recurring":null,"status":"active","note":null,"sourceUrl":"https://chchwiki.com/starrail/codes/","verifiedAt":"2027-01-01","verifiedDate":"2027-01-01","checked":"2027-01-01","tags":["starrail","gamecode","hoyoverse"]},
+{"id":"zzz-withcecilia","game":"zzz","gameName":"젠레스 존 제로","category":"gamecode","cat":"zzz","title":"3.5 버전 방송 리딤코드 (WITHCECILIA)","desc":"3.5 특별 방송 공식 리딤코드 · 폴리크롬 300","host":null,"prize":null,"reward":"폴리크롬 300 · 선임 조사원 기록 2 · W-엔진 에너지 모듈 3 · 데니 30,000","code":"WITHCECILIA","codeLabel":"리딤코드","url":"https://zenless.hoyoverse.com/redemption","urlLabel":"젠레스 리딤 페이지","deadline":"2027-01-02T00:59","expires":"2027-01-02T00:59","dday":null,"deadlineNote":null,"recurring":null,"status":"active","note":"3.5 방송 한정 · 2027-01-02 00:59(KST) 만료 · 조기 소진 가능","sourceUrl":"https://gachafeed.moe/ko/zzz/codes/","verifiedAt":"2027-01-01","verifiedDate":"2027-01-01","checked":"2027-01-01","tags":["zzz","gamecode","hoyoverse"]},
+{"id":"zzz-seasunbringer","game":"zzz","gameName":"젠레스 존 제로","category":"gamecode","cat":"zzz","title":"새해 카운트다운 코드 (SEASUNBRINGER)","desc":"동남아 새해 카운트다운 공식 코드","host":null,"prize":null,"reward":"W-엔진 에너지 모듈 1 · 데니 20,000","code":"SEASUNBRINGER","codeLabel":"리딤코드","url":"https://zenless.hoyoverse.com/redemption","urlLabel":"젠레스 리딤 페이지","deadline":null,"expires":null,"dday":null,"deadlineNote":"종료일 미공지","recurring":null,"status":"active","note":null,"sourceUrl":"https://gachafeed.moe/ko/zzz/codes/","verifiedAt":"2027-01-01","verifiedDate":"2027-01-01","checked":"2027-01-01","tags":["zzz","gamecode","hoyoverse"]},
+{"id":"zzz-hsr-collab","game":"zzz","gameName":"젠레스 존 제로","category":"gamecode","cat":"zzz","title":"붕괴: 스타레일 콜라보 코드 (ZZZHSRCOLLAB)","desc":"콜라보 기념 공식 코드","host":null,"prize":null,"reward":"폴리크롬 50","code":"ZZZHSRCOLLAB","codeLabel":"리딤코드","url":"https://zenless.hoyoverse.com/redemption","urlLabel":"젠레스 리딤 페이지","deadline":null,"expires":null,"dday":null,"deadlineNote":"종료일 미공지","recurring":null,"status":"active","note":null,"sourceUrl":"https://gachafeed.moe/ko/zzz/codes/","verifiedAt":"2027-01-01","verifiedDate":"2027-01-01","checked":"2027-01-01","tags":["zzz","gamecode","hoyoverse"]},
+{"id":"zzz-34-sunbringer","game":"zzz","gameName":"젠레스 존 제로","category":"gamecode","cat":"zzz","title":"폴리크롬 60 코드 (ZZZ34SUNBRINGER)","desc":"3.4 버전 리딤코드","host":null,"prize":null,"reward":"폴리크롬 60 · 데니 6,666","code":"ZZZ34SUNBRINGER","codeLabel":"리딤코드","url":"https://zenless.hoyoverse.com/redemption","urlLabel":"젠레스 리딤 페이지","deadline":null,"expires":null,"dday":null,"deadlineNote":"종료일 미공지","recurring":null,"status":"active","note":"RETURN2ZZZ와 동일 보상 · 계정당 둘 중 하나만 사용 가능","sourceUrl":"https://gachafeed.moe/ko/zzz/codes/","verifiedAt":"2027-01-01","verifiedDate":"2027-01-01","checked":"2027-01-01","tags":["zzz","gamecode","hoyoverse"]},
+{"id":"zzz-return2zzz","game":"zzz","gameName":"젠레스 존 제로","category":"gamecode","cat":"zzz","title":"복귀 유저 폴리크롬 60 코드 (RETURN2ZZZ)","desc":"복귀 기념 리딤코드","host":null,"prize":null,"reward":"폴리크롬 60 · 데니 6,666","code":"RETURN2ZZZ","codeLabel":"리딤코드","url":"https://zenless.hoyoverse.com/redemption","urlLabel":"젠레스 리딤 페이지","deadline":null,"expires":null,"dday":null,"deadlineNote":"종료일 미공지","recurring":null,"status":"active","note":"ZZZ34SUNBRINGER와 동일 보상 · 계정당 둘 중 하나만 사용 가능","sourceUrl":"https://gachafeed.moe/ko/zzz/codes/","verifiedAt":"2027-01-01","verifiedDate":"2027-01-01","checked":"2027-01-01","tags":["zzz","gamecode","hoyoverse"]},
+{"id":"zzz-hollowrun34","game":"zzz","gameName":"젠레스 존 제로","category":"gamecode","cat":"zzz","title":"폴리크롬 20 코드 (HOLLOWRUN34)","desc":"3.4 버전 리딤코드","host":null,"prize":null,"reward":"폴리크롬 20 · 데니 2,222","code":"HOLLOWRUN34","codeLabel":"리딤코드","url":"https://zenless.hoyoverse.com/redemption","urlLabel":"젠레스 리딤 페이지","deadline":null,"expires":null,"dday":null,"deadlineNote":"종료일 미공지","recurring":null,"status":"active","note":null,"sourceUrl":"https://gachafeed.moe/ko/zzz/codes/","verifiedAt":"2027-01-01","verifiedDate":"2027-01-01","checked":"2027-01-01","tags":["zzz","gamecode","hoyoverse"]},
+{"id":"zzz-inkshift34","game":"zzz","gameName":"젠레스 존 제로","category":"gamecode","cat":"zzz","title":"폴리크롬 20 코드 (INKSHIFT34)","desc":"3.4 버전 리딤코드","host":null,"prize":null,"reward":"폴리크롬 20 · 데니 2,222","code":"INKSHIFT34","codeLabel":"리딤코드","url":"https://zenless.hoyoverse.com/redemption","urlLabel":"젠레스 리딤 페이지","deadline":null,"expires":null,"dday":null,"deadlineNote":"종료일 미공지","recurring":null,"status":"active","note":null,"sourceUrl":"https://gachafeed.moe/ko/zzz/codes/","verifiedAt":"2027-01-01","verifiedDate":"2027-01-01","checked":"2027-01-01","tags":["zzz","gamecode","hoyoverse"]},
+{"id":"zzz-levelup34","game":"zzz","gameName":"젠레스 존 제로","category":"gamecode","cat":"zzz","title":"폴리크롬 20 코드 (LEVELUP34)","desc":"3.4 버전 리딤코드","host":null,"prize":null,"reward":"폴리크롬 20 · 데니 2,222","code":"LEVELUP34","codeLabel":"리딤코드","url":"https://zenless.hoyoverse.com/redemption","urlLabel":"젠레스 리딤 페이지","deadline":null,"expires":null,"dday":null,"deadlineNote":"종료일 미공지","recurring":null,"status":"active","note":null,"sourceUrl":"https://gachafeed.moe/ko/zzz/codes/","verifiedAt":"2027-01-01","verifiedDate":"2027-01-01","checked":"2027-01-01","tags":["zzz","gamecode","hoyoverse"]},
+{"id":"zzz-zenlessgift","game":"zzz","gameName":"젠레스 존 제로","category":"gamecode","cat":"zzz","title":"젠레스 기프트 상시 코드","desc":"상시 사용 가능한 입문 리딤코드","host":null,"prize":null,"reward":"폴리크롬 50 · 데니 30,000 · 육성 재료","code":"ZENLESSGIFT","codeLabel":"리딤코드","url":"https://zenless.hoyoverse.com/redemption","urlLabel":"젠레스 리딤 페이지","deadline":null,"expires":null,"dday":null,"deadlineNote":null,"recurring":null,"status":"active","note":"상시 코드","sourceUrl":"https://gachafeed.moe/ko/zzz/codes/","verifiedAt":"2027-01-01","verifiedDate":"2027-01-01","checked":"2027-01-01","tags":["zzz","gamecode","hoyoverse"]},
+{"id":"nikke-dorothy2027gift","game":"nikke","gameName":"승리의 여신: 니케","category":"gamecode","cat":"nikke","title":"새해 방송 코드 (DOROTHY2027GIFT)","desc":"새해 기념 특별 방송 교환 코드","host":null,"prize":null,"reward":"고급 모집 티켓 2 · 그로우 세트 24H 1","code":"DOROTHY2027GIFT","codeLabel":"CD-KEY","url":"https://www.blablalink.com","urlLabel":"Blablalink CD-KEY","deadline":"2027-01-27T23:59","expires":"2027-01-27T23:59","dday":null,"deadlineNote":null,"recurring":null,"status":"active","note":"2027-01-27 23:59(KST)까지 · 계정당 1회","sourceUrl":"https://gametory.kr/coupon/nikke/","verifiedAt":"2027-01-01","verifiedDate":"2027-01-01","checked":"2027-01-01","tags":["nikke","gamecode","cdkey"]},
+{"id":"nikke-matis2027gift","game":"nikke","gameName":"승리의 여신: 니케","category":"gamecode","cat":"nikke","title":"새해 방송 코드 (MATIS2027GIFT)","desc":"새해 기념 특별 방송 교환 코드","host":null,"prize":null,"reward":"고급 모집 티켓 2 · 스킬 매뉴얼 상자 2","code":"MATIS2027GIFT","codeLabel":"CD-KEY","url":"https://www.blablalink.com","urlLabel":"Blablalink CD-KEY","deadline":"2027-01-27T23:59","expires":"2027-01-27T23:59","dday":null,"deadlineNote":null,"recurring":null,"status":"active","note":"2027-01-27 23:59(KST)까지 · 계정당 1회","sourceUrl":"https://gametory.kr/coupon/nikke/","verifiedAt":"2027-01-01","verifiedDate":"2027-01-01","checked":"2027-01-01","tags":["nikke","gamecode","cdkey"]},
+{"id":"nikke-counters2027gift","game":"nikke","gameName":"승리의 여신: 니케","category":"gamecode","cat":"nikke","title":"새해 방송 코드 (COUNTERS2027GIFT)","desc":"새해 기념 특별 방송 교환 코드","host":null,"prize":null,"reward":"고급 모집 티켓 2 · 버스트 매뉴얼 상자 2","code":"COUNTERS2027GIFT","codeLabel":"CD-KEY","url":"https://www.blablalink.com","urlLabel":"Blablalink CD-KEY","deadline":"2027-01-27T23:59","expires":"2027-01-27T23:59","dday":null,"deadlineNote":null,"recurring":null,"status":"active","note":"2027-01-27 23:59(KST)까지 · 계정당 1회","sourceUrl":"https://gametory.kr/coupon/nikke/","verifiedAt":"2027-01-01","verifiedDate":"2027-01-01","checked":"2027-01-01","tags":["nikke","gamecode","cdkey"]},
+{"id":"nikke-goddess2027gift","game":"nikke","gameName":"승리의 여신: 니케","category":"gamecode","cat":"nikke","title":"새해 방송 코드 (GODDESS2027GIFT)","desc":"새해 기념 특별 방송 교환 코드","host":null,"prize":null,"reward":"고급 모집 티켓 2 · 코드 매뉴얼 선택 상자 20 · 지휘관 자유 이용권 3","code":"GODDESS2027GIFT","codeLabel":"CD-KEY","url":"https://www.blablalink.com","urlLabel":"Blablalink CD-KEY","deadline":"2027-01-27T23:59","expires":"2027-01-27T23:59","dday":null,"deadlineNote":null,"recurring":null,"status":"active","note":"2027-01-27 23:59(KST)까지 · 계정당 1회","sourceUrl":"https://gametory.kr/coupon/nikke/","verifiedAt":"2027-01-01","verifiedDate":"2027-01-01","checked":"2027-01-01","tags":["nikke","gamecode","cdkey"]},
+{"id":"nikke-eden2027gift","game":"nikke","gameName":"승리의 여신: 니케","category":"gamecode","cat":"nikke","title":"새해 방송 코드 (EDEN2027GIFT)","desc":"새해 기념 특별 방송 교환 코드","host":null,"prize":null,"reward":"고급 모집 티켓 2 · 모듈 하이 부스트 50","code":"EDEN2027GIFT","codeLabel":"CD-KEY","url":"https://www.blablalink.com","urlLabel":"Blablalink CD-KEY","deadline":"2027-01-27T23:59","expires":"2027-01-27T23:59","dday":null,"deadlineNote":null,"recurring":null,"status":"active","note":"2027-01-27 23:59(KST)까지 · 계정당 1회","sourceUrl":"https://gametory.kr/coupon/nikke/","verifiedAt":"2027-01-01","verifiedDate":"2027-01-01","checked":"2027-01-01","tags":["nikke","gamecode","cdkey"]},
+{"id":"nikke-rebornintolight","game":"nikke","gameName":"승리의 여신: 니케","category":"gamecode","cat":"nikke","title":"신년 CD-KEY (REBORNINTOLIGHT)","desc":"공식 X 공개 신년 CD-KEY","host":null,"prize":null,"reward":"일반 모집 티켓 1","code":"REBORNINTOLIGHT","codeLabel":"CD-KEY","url":"https://www.blablalink.com","urlLabel":"Blablalink CD-KEY","deadline":"2027-01-21T23:59","expires":"2027-01-21T23:59","dday":null,"deadlineNote":null,"recurring":null,"status":"active","note":"2027-01-21 23:59(KST)까지 · 대소문자 표기가 출처마다 다를 수 있음 · 선착순 조기 소진 가능","sourceUrl":"https://gachafeed.moe/ko/nikke/codes/","verifiedAt":"2027-01-01","verifiedDate":"2027-01-01","checked":"2027-01-01","tags":["nikke","gamecode","cdkey"]},
+{"id":"wuwa-wutheringgift","game":"wuwa","gameName":"명조: 워더링 웨이브","category":"gamecode","cat":"wuwa","title":"명조 상시 입문 리딤코드 (WUTHERINGGIFT)","desc":"모든 서버에서 쓸 수 있는 상시 초보자 코드","host":null,"prize":null,"reward":"별의 소리 50 · 특급 공명 촉진제 2 · 중급 소생 스프레이 2 · 중급 에너지 주머니 2 · 클램 코인 10,000","code":"WUTHERINGGIFT","codeLabel":"리딤코드","url":null,"urlLabel":null,"deadline":null,"expires":null,"dday":null,"deadlineNote":null,"recurring":null,"status":"active","note":"상시 코드 · 게임 내 터미널 > 설정 > 기타 설정 > 교환 코드","sourceUrl":"https://wuwabase.com/codes/","verifiedAt":"2027-01-01","verifiedDate":"2027-01-01","checked":"2027-01-01","tags":["wuwa","gamecode","상시"]},
+{"id":"ck-yourhusband2026","game":"cookierun-kingdom","gameName":"쿠키런: 킹덤","category":"gamecode","cat":"cookierun-kingdom","title":"2026 올해의 남편 코드 (YOURHUSBAND2026)","desc":"공식 채널 발표 크리스탈 1,500 코드","host":null,"prize":null,"reward":"크리스탈 1,500 · 무지개 큐브 500 · 초코 청크 500","code":"YOURHUSBAND2026","codeLabel":"쿠폰 코드","url":"https://coupon.devplay.com/coupon/ck/ko","urlLabel":"DevPlay 쿠폰 페이지","deadline":"2027-01-16T16:59","expires":"2027-01-16T16:59","dday":null,"deadlineNote":null,"recurring":null,"status":"active","note":"DevPlay 쿠폰 페이지에서 입력 · 계정당 1회 · 2027-01-16 16:59(KST)까지","sourceUrl":"https://gametory.kr/coupon/cookierun-kingdom/","verifiedAt":"2027-01-01","verifiedDate":"2027-01-01","checked":"2027-01-01","tags":["cookierun-kingdom","gamecode","devplay"]},
+{"id":"evs-newyear2027","game":"eversoul","gameName":"에버소울","category":"gamecode","cat":"eversoul","title":"2027 새해 맞이 특별 쿠폰 (NEWYEAR2027)","desc":"네이버 라운지 공식 새해 쿠폰","host":null,"prize":null,"reward":"새해 기념 보상(게임 내 우편함 확인)","code":"NEWYEAR2027","codeLabel":"쿠폰 코드","url":null,"urlLabel":null,"deadline":null,"expires":null,"dday":null,"deadlineNote":"종료일 미공개","recurring":null,"status":"active","note":"게임 내 [혜택] > [활성화 코드]에서 입력 · 계정당 1회","sourceUrl":"https://codedropkr.com/guide/lunar-eversoul/","verifiedAt":"2027-01-01","verifiedDate":"2027-01-01","checked":"2027-01-01","tags":["eversoul","gamecode"]},
+{"id":"evs-week7530","game":"eversoul","gameName":"에버소울","category":"gamecode","cat":"eversoul","title":"12/27 주말 파이팅 선물 (week7530)","desc":"네이버 라운지 공식 주말 선물","host":null,"prize":null,"reward":"주말 기념 보상(게임 내 우편함 확인)","code":"week7530","codeLabel":"쿠폰 코드","url":null,"urlLabel":null,"deadline":null,"expires":null,"dday":null,"deadlineNote":"종료일 미공개","recurring":null,"status":"active","note":"게임 내 [혜택] > [활성화 코드]에서 입력 · 계정당 1회","sourceUrl":"https://codedropkr.com/guide/lunar-eversoul/","verifiedAt":"2027-01-01","verifiedDate":"2027-01-01","checked":"2027-01-01","tags":["eversoul","gamecode"]},
+{"id":"evs-week7325","game":"eversoul","gameName":"에버소울","category":"gamecode","cat":"eversoul","title":"주말 파이팅 선물 (week7325)","desc":"네이버 라운지 공식 주말 선물","host":null,"prize":null,"reward":"주말 기념 보상(게임 내 우편함 확인)","code":"week7325","codeLabel":"쿠폰 코드","url":null,"urlLabel":null,"deadline":null,"expires":null,"dday":null,"deadlineNote":"종료일 미공개","recurring":null,"status":"active","note":"게임 내 [혜택] > [활성화 코드]에서 입력 · 계정당 1회","sourceUrl":"https://codedropkr.com/guide/lunar-eversoul/","verifiedAt":"2027-01-01","verifiedDate":"2027-01-01","checked":"2027-01-01","tags":["eversoul","gamecode"]},
+{"id":"evs-merryxmas2026","game":"eversoul","gameName":"에버소울","category":"gamecode","cat":"eversoul","title":"크리스마스 기념 특별 쿠폰 (MERRYXMAS2026)","desc":"네이버 라운지 공식 크리스마스 쿠폰","host":null,"prize":null,"reward":"크리스마스 특별 보상(게임 내 우편함 확인)","code":"MERRYXMAS2026","codeLabel":"쿠폰 코드","url":null,"urlLabel":null,"deadline":null,"expires":null,"dday":null,"deadlineNote":"종료일 미공개","recurring":null,"status":"active","note":"게임 내 [혜택] > [활성화 코드]에서 입력 · 계정당 1회","sourceUrl":"https://codedropkr.com/guide/lunar-eversoul/","verifiedAt":"2027-01-01","verifiedDate":"2027-01-01","checked":"2027-01-01","tags":["eversoul","gamecode"]},
+{"id":"afk-christmas2026","game":"afkjourney","gameName":"AFK: 새로운 여정","category":"gamecode","cat":"afkjourney","title":"크리스마스 쿠폰 (CHRISTMAS2026)","desc":"공식 AFK Journey 계정 공개 크리스마스 쿠폰","host":null,"prize":null,"reward":"초대장 10 · 골드 50,000","code":"CHRISTMAS2026","codeLabel":"프로모 코드","url":null,"urlLabel":null,"deadline":"2027-01-25T13:00","expires":"2027-01-25T13:00","dday":null,"deadlineNote":null,"recurring":null,"status":"active","note":"2027-01-25 13:00(KST)까지 · 프로필 > 설정 > 기타 > 프로모 코드","sourceUrl":"https://www.mmodude.com/codes/afk-journey/","verifiedAt":"2027-01-01","verifiedDate":"2027-01-01","checked":"2027-01-01","tags":["afkjourney","gamecode"]},
+{"id":"afk-grezhultheloyal","game":"afkjourney","gameName":"AFK: 새로운 여정","category":"gamecode","cat":"afkjourney","title":"1.8.4 버전 미리보기 코드 (GrezhulTheLoyal)","desc":"12/19 버전 미리보기 공개 코드","host":null,"prize":null,"reward":"다이아 500 · 골드 20,000","code":"GrezhulTheLoyal","codeLabel":"프로모 코드","url":null,"urlLabel":null,"deadline":"2027-01-16","expires":"2027-01-16","dday":null,"deadlineNote":null,"recurring":null,"status":"active","note":"2027-01-16까지 · 대소문자 구분 · 프로필 > 설정 > 기타 > 프로모 코드","sourceUrl":"https://www.mmodude.com/codes/afk-journey/","verifiedAt":"2027-01-01","verifiedDate":"2027-01-01","checked":"2027-01-01","tags":["afkjourney","gamecode"]},
+{"id":"bbgo-2027-newyear","game":"baseballgo","gameName":"프로야구GO","category":"gamecode","cat":"baseballgo","title":"2027 새해 기념 쿠폰 (이사만루26_새해기념)","desc":"네이버 라운지 공식 공지 · 1/1(금) 당일만 입력 가능","host":null,"prize":null,"reward":"다이아(무료) 5,000 · EP 100,000 · [10강] SP ALLSTAR 선택 선수팩 1장 · CP 100,000 · PP 100,000","code":"이사만루26_새해기념","codeLabel":"쿠폰 코드","url":null,"urlLabel":null,"deadline":"2027-01-01","expires":"2027-01-01","dday":null,"deadlineNote":null,"recurring":null,"status":"active","note":"1/1(금) 당일만 입력 가능 · 옵션 > 계정에서 입력","sourceUrl":"https://codedropkr.com/guide/baseball-go-2026/","verifiedAt":"2027-01-01","verifiedDate":"2027-01-01","checked":"2027-01-01","tags":["baseballgo","gamecode","daily"]},
+{"id":"bbgo-2027-jan01","game":"baseballgo","gameName":"프로야구GO","category":"gamecode","cat":"baseballgo","title":"1월 2일 일일 쿠폰 (이사만루26_01월#01)","desc":"네이버 라운지 공식 공지 · 1/2(토) 당일만 입력 가능","host":null,"prize":null,"reward":"다이아(무료) 3,000 · EP 20,000 · 1천만 골드 상자 1 · SP 20,000 · TP 20,000 · 볼 20,000","code":"이사만루26_01월#01","codeLabel":"쿠폰 코드","url":null,"urlLabel":null,"deadline":"2027-01-02","expires":"2027-01-02","dday":null,"deadlineNote":null,"recurring":null,"status":"active","note":"1/2(토) 당일만 입력 가능 · 옵션 > 계정에서 입력","sourceUrl":"https://codedropkr.com/guide/baseball-go-2026/","verifiedAt":"2027-01-01","verifiedDate":"2027-01-01","checked":"2027-01-01","tags":["baseballgo","gamecode","daily"]},
+{"id":"bbgo-2027-jan02","game":"baseballgo","gameName":"프로야구GO","category":"gamecode","cat":"baseballgo","title":"1월 3일 일일 쿠폰 (이사만루26_01월#02)","desc":"네이버 라운지 공식 공지 · 1/3(일) 당일만 입력 가능","host":null,"prize":null,"reward":"다이아(무료) 3,000 · EP 20,000 · 1천만 골드 상자 1 · SP 20,000 · TP 20,000 · 볼 20,000","code":"이사만루26_01월#02","codeLabel":"쿠폰 코드","url":null,"urlLabel":null,"deadline":"2027-01-03","expires":"2027-01-03","dday":null,"deadlineNote":null,"recurring":null,"status":"active","note":"1/3(일) 당일만 입력 가능 · 옵션 > 계정에서 입력","sourceUrl":"https://codedropkr.com/guide/baseball-go-2026/","verifiedAt":"2027-01-01","verifiedDate":"2027-01-01","checked":"2027-01-01","tags":["baseballgo","gamecode","daily"]},
+{"id":"bbgo-2027-jan03","game":"baseballgo","gameName":"프로야구GO","category":"gamecode","cat":"baseballgo","title":"1월 4일 일일 쿠폰 (이사만루26_01월#03)","desc":"네이버 라운지 공식 공지 · 1/4(월) 당일만 입력 가능","host":null,"prize":null,"reward":"다이아(무료) 3,000 · EP 20,000 · 1천만 골드 상자 1 · SP 20,000 · TP 20,000 · 볼 20,000","code":"이사만루26_01월#03","codeLabel":"쿠폰 코드","url":null,"urlLabel":null,"deadline":"2027-01-04","expires":"2027-01-04","dday":null,"deadlineNote":null,"recurring":null,"status":"active","note":"1/4(월) 당일만 입력 가능 · 옵션 > 계정에서 입력","sourceUrl":"https://codedropkr.com/guide/baseball-go-2026/","verifiedAt":"2027-01-01","verifiedDate":"2027-01-01","checked":"2027-01-01","tags":["baseballgo","gamecode","daily"]},
+{"id":"rbx-freengnboi","game":"roblox","gameName":"로블록스","category":"pcconsole","cat":"roblox","title":"Nguyễn Boi 아바타 번들 코드 (FREENGNBOI)","desc":"공식 리딤 페이지에서 교환하는 아바타 번들","host":null,"prize":null,"reward":"Nguyễn Boi 아바타 번들","code":"FREENGNBOI","codeLabel":"프로모 코드","url":"https://www.roblox.com/redeem","urlLabel":"Roblox 리딤 페이지","deadline":null,"expires":null,"dday":null,"deadlineNote":"종료일 미발표","recurring":null,"status":"active","note":"roblox.com/redeem에서 입력 · 계정당 1회","sourceUrl":"https://geekchamp.com/roblox-promo-codes-list/","verifiedAt":"2027-01-01","verifiedDate":"2027-01-01","checked":"2027-01-01","tags":["roblox","pcconsole","promo"]},
+{"id":"rbx-freengngon","game":"roblox","gameName":"로블록스","category":"pcconsole","cat":"roblox","title":"Nguyễn Gơn 아바타 번들 코드 (FREENGNGON)","desc":"공식 리딤 페이지에서 교환하는 아바타 번들","host":null,"prize":null,"reward":"Nguyễn Gơn 아바타 번들","code":"FREENGNGON","codeLabel":"프로모 코드","url":"https://www.roblox.com/redeem","urlLabel":"Roblox 리딤 페이지","deadline":null,"expires":null,"dday":null,"deadlineNote":"종료일 미발표","recurring":null,"status":"active","note":"roblox.com/redeem에서 입력 · 계정당 1회","sourceUrl":"https://geekchamp.com/roblox-promo-codes-list/","verifiedAt":"2027-01-01","verifiedDate":"2027-01-01","checked":"2027-01-01","tags":["roblox","pcconsole","promo"]},
+{"id":"rbx-spidercola","game":"roblox","gameName":"로블록스","category":"pcconsole","cat":"roblox","title":"Spider Cola 어깨 액세서리 코드 (SPIDERCOLA)","desc":"공식 리딤 페이지에서 교환하는 클래식 액세서리","host":null,"prize":null,"reward":"Spider Cola 어깨 액세서리","code":"SPIDERCOLA","codeLabel":"프로모 코드","url":"https://www.roblox.com/redeem","urlLabel":"Roblox 리딤 페이지","deadline":null,"expires":null,"dday":null,"deadlineNote":"종료일 미발표","recurring":null,"status":"active","note":"roblox.com/redeem에서 입력 · 계정당 1회","sourceUrl":"https://geekchamp.com/roblox-promo-codes-list/","verifiedAt":"2027-01-01","verifiedDate":"2027-01-01","checked":"2027-01-01","tags":["roblox","pcconsole","promo"]},
+{"id":"val-nightride-card","game":"valorant","gameName":"발로란트","category":"pcconsole","cat":"valorant","title":"Night Ride 플레이어 카드 코드 (CC-NEVER-SLEEP-AGAIN)","desc":"OPERATION NIGHTFALL 예고편 공개 기념 코드","host":null,"prize":null,"reward":"Night Ride 플레이어 카드","code":"CC-NEVER-SLEEP-AGAIN","codeLabel":"코드","url":"https://shop.riotgames.com/redeem","urlLabel":"라이엇 코드 등록","deadline":"2027-01-21","expires":"2027-01-21","dday":null,"deadlineNote":null,"recurring":null,"status":"active","note":"2027-01-21까지 · PC 클라이언트에서도 등록 가능 · 계정당 1회","sourceUrl":"https://www.gamsgo.com/ko/blog/valorant-codes","verifiedAt":"2027-01-01","verifiedDate":"2027-01-01","checked":"2027-01-01","tags":["valorant","pcconsole","card"]}
+];
+
+const META = {
+  siteName: "루트탭 (LootTap)",
+  checkedDate: FALLBACK_META.checkedDate || "2027-01-01",
+  footNote: "루트탭 (LootTap) — 교차 검증된 무료 게임 코드·보상·경품 모음 · 개인정보 없음"
+};
+
+const CATS = [
+  { id: "all",      name: "전체",       icon: "i-sparkles", color: "#6C8CFF" },
+  { id: "gamecode", name: "게임코드",   icon: "i-gamepad",  color: "#22C55E" },
+  { id: "pcconsole",name: "PC·콘솔",    icon: "i-monitor",  color: "#FF4655" },
+  { id: "prize",    name: "경품·이벤트", icon: "i-gift",     color: "#EC4899" }
+];
+
+const GAME_META = {
+  genshin:      { name: "원신",                color: "#3B82F6", order: 1 },
+  starrail:     { name: "붕괴: 스타레일",       color: "#8B5CF6", order: 2 },
+  zzz:          { name: "젠레스 존 제로",       color: "#22C55E", order: 3 },
+  nikke:        { name: "승리의 여신: 니케",    color: "#EF4444", order: 4 },
+  wuwa:         { name: "명조: 워더링 웨이브",  color: "#EAB308", order: 5 },
+  "cookierun-kingdom": { name: "쿠키런: 킹덤",  color: "#EC4899", order: 6 },
+  eversoul:     { name: "에버소울",            color: "#A855F7", order: 7 },
+  afkjourney:   { name: "AFK: 새로운 여정",     color: "#14B8A6", order: 8 },
+  baseballgo:   { name: "프로야구GO",          color: "#0EA5E9", order: 9 },
+  roblox:       { name: "로블록스",            color: "#F43F5E", order: 10 },
+  valorant:     { name: "발로란트",            color: "#FF4655", order: 11 },
+  butcherhero:  { name: "버쳐히어로",          color: "#84CC16", order: 12 },
+  brawlstars:   { name: "브롤스타즈",          color: "#F59E0B", order: 13 },
+  clashroyale:  { name: "클래시 로얄",         color: "#60A5FA", order: 14 },
+  "prize-events": { name: "무료 경품·이벤트",   color: "#EC4899", order: 99 }
+};
+
+let ITEMS = [];
+let ITEM_META = {};
+let ITEM_BY_ID = {};
+
+/* 기존(v1) 카드 구조와 신규 구조를 모두 받아들이는 정규화 */
+function normItem(raw) {
+  const it = Object.assign({}, raw);
+  it.game = it.game || it.cat || "etc";
+  const gm = GAME_META[it.game];
+  it.gameName = it.gameName || (gm ? gm.name : it.game);
+  it.category = it.category || (it.cat === "prize" ? "prize" : "gamecode");
+  it.cat = it.cat || it.game;
+  it.reward = it.reward || it.prize || "";
+  if (it.deadline == null && it.expires != null) it.deadline = it.expires;
+  if (it.checked == null) it.checked = it.verifiedAt || it.verifiedDate || null;
+  if (!Array.isArray(it.tags)) it.tags = [];
+  return it;
+}
+
+/* ============================================================
+   1) 계산 로직 (화면과 분리 — 그대로 테스트 가능)
+   ============================================================ */
+const KST_OFFSET_MS = 9 * 60 * 60 * 1000;
+const DAY_MS = 24 * 60 * 60 * 1000;
+const CLAIM_PREFIX = "loottap:v1:claimed:";
+const LEGACY_CLAIM_PREFIX = "loot:v1:claimed:";
+const THEME_KEY = "loottap:v1:theme";
+const SESSION_CAT_KEY = "loottap:v1:cat";
+const SESSION_GAME_KEY = "loottap:v1:game";
+const SESSION_VIEW_KEY = "loottap:v1:view";
+
+function esc(s) {
+  return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+    return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+  });
+}
+function norm(s) { return String(s == null ? "" : s).toLowerCase().replace(/\s+/g, " ").trim(); }
+function gameMeta(id) {
+  return GAME_META[id] || { name: id, color: "#888888", order: 500 };
+}
+function gameNameOf(it) { return it.gameName || gameMeta(it.game).name; }
+
+/* "YYYY-MM-DD" → 그날 23:59:59(KST) 마감, "YYYY-MM-DDTHH:mm" → 그 시각(KST) 마감 */
+function parseDeadline(s) {
+  if (!s) return null;
+  const m = /^(\d{4})-(\d{2})-(\d{2})(?:T(\d{2}):(\d{2}))?$/.exec(String(s).trim());
+  if (!m) return null;
+  const y = +m[1], mo = +m[2], da = +m[3];
+  const hasTime = m[4] !== undefined;
+  const hh = hasTime ? +m[4] : 23;
+  const mi = hasTime ? +m[5] : 59;
+  const ms = Date.UTC(y, mo - 1, da, hh, mi, hasTime ? 0 : 59) - KST_OFFSET_MS;
+  return { ms: ms, y: y, mo: mo, da: da, hh: hh, mi: mi, hasTime: hasTime };
+}
+function kstDayNumber(ms) {
+  const t = new Date(ms + KST_OFFSET_MS);
+  return Math.floor(Date.UTC(t.getUTCFullYear(), t.getUTCMonth(), t.getUTCDate()) / DAY_MS);
+}
+function kstDateStr(ms) {
+  const t = new Date(ms + KST_OFFSET_MS);
+  const y = t.getUTCFullYear(), m = t.getUTCMonth() + 1, d = t.getUTCDate();
+  return y + "-" + (m < 10 ? "0" + m : m) + "-" + (d < 10 ? "0" + d : d);
+}
+function kstDateTimeStr(s) {
+  const d = new Date(s);
+  if (isNaN(d.getTime())) return "";
+  const t = new Date(d.getTime() + KST_OFFSET_MS);
+  const p = function (n) { return (n < 10 ? "0" : "") + n; };
+  return t.getUTCFullYear() + "-" + p(t.getUTCMonth() + 1) + "-" + p(t.getUTCDate()) + " " + p(t.getUTCHours()) + ":" + p(t.getUTCMinutes()) + " KST";
+}
+function ddayInfo(deadline, nowMs) {
+  const dl = parseDeadline(deadline);
+  if (!dl) return null;
+  if (nowMs > dl.ms) return { state: "expired", days: kstDayNumber(dl.ms) - kstDayNumber(nowMs), label: "마감" };
+  const days = Math.max(0, kstDayNumber(dl.ms) - kstDayNumber(nowMs));
+  return { state: "open", days: days, label: "D-" + days };
+}
+function formatDeadline(s) {
+  const dl = parseDeadline(s);
+  if (!dl) return "";
+  const p = function (n) { return (n < 10 ? "0" : "") + n; };
+  return dl.y + "." + p(dl.mo) + "." + p(dl.da) + (dl.hasTime ? " " + p(dl.hh) + ":" + p(dl.mi) : "") + " 마감";
+}
+function isExpiredItem(it, nowMs) {
+  const dl = parseDeadline(it.deadline);
+  return !!(dl && nowMs > dl.ms);
+}
+/* 마감 임박순 정렬: 마감된 항목은 뒤로, 마감일 없는 항목은 원래 순서대로 뒤에 */
+function sortItems(items, nowMs) {
+  const rows = items.map(function (it, i) {
+    const dl = parseDeadline(it.deadline);
+    return { it: it, i: i, ms: dl ? dl.ms : Infinity, expired: dl ? nowMs > dl.ms : false };
+  });
+  rows.sort(function (a, b) {
+    if (a.expired !== b.expired) return a.expired ? 1 : -1;
+    if (a.ms !== b.ms) return a.ms - b.ms;
+    return a.i - b.i;
+  });
+  return rows.map(function (r) { return r.it; });
+}
+function filterItems(items, opts) {
+  const q = norm(opts.query);
+  const claimedMap = opts.claimed || {};
+  return items.filter(function (it) {
+    if (opts.cat && opts.cat !== "all" && it.category !== opts.cat) return false;
+    if (opts.game && opts.game !== "all" && it.game !== opts.game) return false;
+    const done = !!claimedMap[it.id];
+    if (opts.view === "hide" && done) return false;
+    if (opts.view === "done" && !done) return false;
+    if (q) {
+      const hay = norm([
+        it.title, it.desc, it.host, it.prize, it.reward, it.code, it.codeLabel, it.note,
+        it.deadlineNote, it.recurring, gameNameOf(it), it.game, (it.tags || []).join(" ")
+      ].filter(Boolean).join(" "));
+      if (hay.indexOf(q) === -1) return false;
+    }
+    return true;
+  });
+}
+function groupItems(items, nowMs) {
+  const map = {};
+  const keys = [];
+  for (const it of items) {
+    if (!map[it.game]) {
+      map[it.game] = { game: it.game, name: gameNameOf(it), color: gameMeta(it.game).color, order: gameMeta(it.game).order, items: [] };
+      keys.push(it.game);
+    }
+    map[it.game].items.push(it);
+  }
+  const groups = keys.map(function (k) {
+    const g = map[k];
+    g.items = sortItems(g.items, nowMs);
+    let minMs = Infinity;
+    for (const it of g.items) {
+      const dl = parseDeadline(it.deadline);
+      if (dl && dl.ms >= nowMs && dl.ms < minMs) minMs = dl.ms;
+    }
+    g.minMs = minMs;
+    g.codeCount = g.items.filter(function (it) { return !!it.code && !isExpiredItem(it, nowMs); }).length;
+    return g;
+  });
+  groups.sort(function (a, b) {
+    if (a.minMs !== b.minMs) return a.minMs - b.minMs;
+    if (a.order !== b.order) return a.order - b.order;
+    return a.name.localeCompare(b.name, "ko");
+  });
+  return groups;
+}
+/* 상단 KPI: 지원 게임 N종 / 활성 코드 M건 / 마감 임박(D-7, 미수령) / 내가 수령한 항목 */
+function computeStats(items, claimedMap, nowMs) {
+  const games = {};
+  let codes = 0, urgent = 0, done = 0;
+  for (const it of items) {
+    if (it.category !== "prize") games[it.game] = true;
+    if (it.code && !isExpiredItem(it, nowMs)) codes++;
+    if (claimedMap && claimedMap[it.id]) { done++; continue; }
+    if (isExpiredItem(it, nowMs)) continue;
+    const info = ddayInfo(it.deadline, nowMs);
+    if (info && info.state === "open" && info.days <= 7) urgent++;
+  }
+  return { games: Object.keys(games).length, codes: codes, urgent: urgent, claimed: done, total: items.length };
+}
+
+/* ============================================================
+   2) 저장 (localStorage / sessionStorage)
+   ============================================================ */
+function readClaimedMap() {
+  const map = {};
+  for (const it of ITEMS) {
+    try {
+      if (localStorage.getItem(CLAIM_PREFIX + it.id) === "1" || localStorage.getItem(LEGACY_CLAIM_PREFIX + it.id) === "1") map[it.id] = true;
+    } catch (e) {}
+  }
+  return map;
+}
+function setClaimed(id, on) {
+  try {
+    if (on) localStorage.setItem(CLAIM_PREFIX + id, "1");
+    else { localStorage.removeItem(CLAIM_PREFIX + id); localStorage.removeItem(LEGACY_CLAIM_PREFIX + id); }
+  } catch (e) {}
+}
+function readSession(key, fallback) { try { const v = sessionStorage.getItem(key); return v == null ? fallback : v; } catch (e) { return fallback; } }
+function writeSession(key, val) { try { sessionStorage.setItem(key, val); } catch (e) {} }
+
+/* ============================================================
+   3) 카드·그룹 HTML
+   ============================================================ */
+function badgeHTML(it, nowMs) {
+  const info = ddayInfo(it.deadline, nowMs);
+  const expired = !!(info && info.state === "expired");
+  if (it.recurring) return '<span class="badge recur">' + esc(it.recurring) + "</span>";
+  if (info && info.state === "open") {
+    const tone = info.days <= 3 ? "hot" : info.days <= 7 ? "soon" : "calm";
+    return '<span class="badge ' + tone + '">' + (info.days === 0 ? "D-0 · 오늘 마감" : "D-" + info.days) + "</span>";
+  }
+  if (expired) return '<span class="badge expired">마감</span>';
+  return '<span class="badge nodate">' + esc(it.deadlineNote || "마감일 미표기") + "</span>";
+}
+function cardHTML(it, nowMs, claimedMap) {
+  const gm = gameMeta(it.game);
+  const catName = it.category === "prize" ? "경품·이벤트" : gameNameOf(it);
+  const done = !!(claimedMap && claimedMap[it.id]);
+  const expired = isExpiredItem(it, nowMs);
+  const cls = "item" + (done ? " done" : "") + (expired ? " expired" : "");
+  const out = [];
+  out.push('<article class="' + cls + '" data-id="' + esc(it.id) + '" data-game="' + esc(it.game) + '">');
+  out.push('<div class="item-top"><span class="cat"><span class="dot" style="background:' + esc(gm.color) + '"></span>' + esc(catName) + "</span>" + badgeHTML(it, nowMs) + "</div>");
+  out.push('<h3 class="item-title">' + esc(it.title) + "</h3>");
+  if (it.desc || it.host) {
+    out.push('<p class="item-desc">' + (it.host ? '<span class="host">' + esc(it.host) + "</span> · " : "") + esc(it.desc || "") + "</p>");
+  }
+  const rewardText = it.category === "prize" ? (it.prize || it.reward) : it.reward;
+  if (rewardText) {
+    out.push('<p class="reward"><span class="reward-k">' + (it.category === "prize" ? "경품" : "보상") + "</span><span>" + esc(rewardText) + "</span></p>");
+  }
+  if (it.code) {
+    out.push(
+      '<div class="code-row"><span class="code-label">' + esc(it.codeLabel || "코드") + "</span>" +
+      '<code class="code">' + esc(it.code) + "</code>" +
+      '<button type="button" class="copy-btn" data-action="copy" data-id="' + esc(it.id) + '" aria-label="' + esc(it.title) + ' 코드 복사">' +
+      '<svg class="icon sm" aria-hidden="true"><use href="#i-copy"></use></svg><span>복사</span></button></div>'
+    );
+  }
+  if (it.note) out.push('<p class="item-note">' + esc(it.note) + "</p>");
+  const dlText = it.deadline ? formatDeadline(it.deadline) : "";
+  out.push(
+    '<div class="item-meta"><span class="verified-tag"><svg class="icon xs" aria-hidden="true"><use href="#i-check"></use></svg>검증됨</span>' +
+    (it.checked ? '<span class="meta-date">' + esc(it.checked) + " 확인</span>" : "") +
+    (dlText ? '<span class="meta-dl">' + esc(dlText) + "</span>" : "") +
+    (it.sourceUrl ? '<a class="src-link" href="' + esc(it.sourceUrl) + '" target="_blank" rel="noopener noreferrer" aria-label="출처 열기"><svg class="icon xs" aria-hidden="true"><use href="#i-external"></use></svg>출처</a>' : "") +
+    "</div>"
+  );
+  out.push('<div class="actions">');
+  if (it.url) {
+    out.push('<a class="open-btn" href="' + esc(it.url) + '" target="_blank" rel="noopener noreferrer">' + esc(it.urlLabel || "공식 페이지") + '<svg class="icon xs" aria-hidden="true"><use href="#i-external"></use></svg></a>');
+  }
+  out.push(
+    '<button type="button" class="claim-btn' + (done ? " on" : "") + '" data-action="claim" data-id="' + esc(it.id) + '" aria-pressed="' + (done ? "true" : "false") + '">' +
+    '<span class="box" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span>' + (done ? "수령 완료됨" : "수령 완료") + "</button>"
+  );
+  out.push("</div></article>");
+  return out.join("");
+}
+function groupHTML(g, nowMs, claimedMap) {
+  const openKey = "loottap:v1:open:" + g.game;
+  const savedOpen = readSession(openKey, "1");
+  const soonest = g.minMs < Infinity ? ddayInfoFromMs(g.minMs, nowMs) : null;
+  const badges = [];
+  badges.push('<span class="g-badge">' + g.items.length + "개</span>");
+  if (g.codeCount > 0) badges.push('<span class="g-badge code">코드 ' + g.codeCount + "</span>");
+  if (soonest && soonest.days <= 3) badges.push('<span class="g-badge soon">' + (soonest.days === 0 ? "오늘 마감" : "D-" + soonest.days) + "</span>");
+  let firstTitle = g.items[0] ? g.items[0].title : "";
+  let html = '<details class="group" data-game="' + esc(g.game) + '"' + (savedOpen === "0" ? "" : " open") + ">";
+  html += '<summary aria-label="' + esc(g.name) + " 묶음 펼치기/접기\">" +
+    '<span class="g-dot" style="background:' + esc(g.color) + '"></span>' +
+    '<span class="g-name">' + esc(g.name) + "</span>" +
+    badges.join("") +
+    '<span class="g-preview">' + esc(firstTitle) + "</span>" +
+    '<svg class="icon g-chev" aria-hidden="true"><use href="#i-chevron-down"></use></svg>' +
+    "</summary>";
+  html += '<div class="cards">';
+  for (const it of g.items) html += cardHTML(it, nowMs, claimedMap);
+  html += "</div></details>";
+  return html;
+}
+function ddayInfoFromMs(ms, nowMs) {
+  const days = Math.max(0, kstDayNumber(ms) - kstDayNumber(nowMs));
+  return { days: days };
+}
+
+/* ============================================================
+   4) 화면 동작
+   ============================================================ */
+var claimed = {};
+var state = { query: "", cat: "all", game: "all", view: "all" };
+var toastTimer = null;
+
+function showToast(msg) {
+  const el = document.getElementById("toast");
+  if (!el) return;
+  el.textContent = msg;
+  el.classList.add("show");
+  if (toastTimer) clearTimeout(toastTimer);
+  toastTimer = setTimeout(function () { el.classList.remove("show"); }, 1800);
+}
+function legacyCopy(text) {
+  try {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed"; ta.style.top = "-1000px"; ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.focus(); ta.select();
+    if (ta.setSelectionRange) ta.setSelectionRange(0, text.length);
+    const ok = document.execCommand("copy");
+    document.body.removeChild(ta);
+    return !!ok;
+  } catch (e) { return false; }
+}
+function copyText(text, done) {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(legacyCopy(text)); });
+  } else {
+    done(legacyCopy(text));
+  }
+}
+function selectCardCode(btn) {
+  try {
+    const row = btn && btn.closest ? btn.closest(".code-row") : null;
+    const codeEl = row ? row.querySelector(".code") : null;
+    if (codeEl && window.getSelection && document.createRange) {
+      const range = document.createRange();
+      range.selectNodeContents(codeEl);
+      const sel = window.getSelection();
+      sel.removeAllRanges(); sel.addRange(range);
+    }
+  } catch (e) {}
+}
+function renderChips() {
+  const el = document.getElementById("catChips");
+  if (!el) return;
+  const counts = { all: ITEMS.length };
+  for (const it of ITEMS) counts[it.category] = (counts[it.category] || 0) + 1;
+  el.innerHTML = CATS.map(function (c) {
+    const n = counts[c.id] || 0;
+    const dot = c.id === "all" ? "" : '<span class="dot" style="background:' + esc(c.color) + '"></span>';
+    const pressed = state.cat === c.id ? "true" : "false";
+    return '<button type="button" class="chip" data-cat="' + esc(c.id) + '" aria-pressed="' + pressed + '">' +
+      '<svg class="icon" aria-hidden="true"><use href="#' + c.icon + '"></use></svg>' +
+      dot + esc(c.name) + '<span class="cnt">' + n + "</span></button>";
+  }).join("");
+}
+function renderGameSelect() {
+  const sel = document.getElementById("gameSelect");
+  if (!sel) return;
+  const counts = {};
+  for (const it of ITEMS) counts[it.game] = (counts[it.game] || 0) + 1;
+  const games = Object.keys(counts).sort(function (a, b) {
+    const ga = gameMeta(a), gb = gameMeta(b);
+    if (ga.order !== gb.order) return ga.order - gb.order;
+    return gameMeta(a).name.localeCompare(gameMeta(b).name, "ko");
+  });
+  let html = '<option value="all">전체 게임 · ' + ITEMS.length + "개</option>";
+  for (const g of games) {
+    html += '<option value="' + esc(g) + '">' + esc(gameMeta(g).name) + " · " + counts[g] + "개</option>";
+  }
+  sel.innerHTML = html;
+  if (state.game !== "all" && !counts[state.game]) state.game = "all";
+  sel.value = state.game;
+}
+function syncControls() {
+  const chips = document.querySelectorAll("#catChips .chip");
+  for (let i = 0; i < chips.length; i++) chips[i].setAttribute("aria-pressed", chips[i].getAttribute("data-cat") === state.cat ? "true" : "false");
+  const segs = document.querySelectorAll("#viewSeg .seg-btn");
+  for (let i = 0; i < segs.length; i++) segs[i].setAttribute("aria-pressed", segs[i].getAttribute("data-view") === state.view ? "true" : "false");
+  const sel = document.getElementById("gameSelect");
+  if (sel && sel.value !== state.game) sel.value = state.game;
+  const search = document.getElementById("searchInput");
+  if (search && search.value !== state.query) search.value = state.query;
+  const clearBtn = document.getElementById("clearBtn");
+  if (clearBtn) clearBtn.hidden = state.query.length === 0;
+}
+function renderStats() {
+  const s = computeStats(ITEMS, claimed, Date.now());
+  const set = function (id, v) { const el = document.getElementById(id); if (el) el.textContent = String(v); };
+  set("statGames", s.games);
+  set("statCodes", s.codes);
+  set("statUrgent", s.urgent);
+  set("statClaimed", s.claimed);
+  const upd = document.getElementById("lastUpdate");
+  if (upd) upd.textContent = ITEM_META.updatedAt ? kstDateTimeStr(ITEM_META.updatedAt) : (META.checkedDate + " 00:00 KST");
+  const mode = document.getElementById("updateMode");
+  if (mode) mode.textContent = ITEM_META.mode === "gemini" ? "Gemini LLM 추출 모드" : "규칙 기반 자동 파이프라인";
+  const src = document.getElementById("dataSource");
+  if (src) src.textContent = ITEM_META._source === "fallback" ? "내장 데이터(오프라인)" : "data/items.json";
+}
+function renderList() {
+  const listEl = document.getElementById("list");
+  const emptyEl = document.getElementById("empty");
+  const countEl = document.getElementById("resultCount");
+  if (!listEl) return;
+  const now = Date.now();
+  const visible = filterItems(ITEMS, { query: state.query, cat: state.cat, game: state.game, view: state.view, claimed: claimed });
+  const groups = groupItems(visible, now);
+  if (countEl) countEl.textContent = visible.length + "건";
+  if (!visible.length) {
+    listEl.innerHTML = "";
+    listEl.hidden = true;
+    if (emptyEl) emptyEl.hidden = false;
+    return;
+  }
+  if (emptyEl) emptyEl.hidden = true;
+  listEl.hidden = false;
+  let html = "";
+  for (const g of groups) html += groupHTML(g, now, claimed);
+  listEl.innerHTML = html;
+}
+function setState(patch) {
+  if ("query" in patch) state.query = patch.query;
+  if ("cat" in patch) { state.cat = patch.cat; writeSession(SESSION_CAT_KEY, state.cat); }
+  if ("game" in patch) { state.game = patch.game; writeSession(SESSION_GAME_KEY, state.game); }
+  if ("view" in patch) { state.view = patch.view; writeSession(SESSION_VIEW_KEY, state.view); }
+  syncControls();
+  renderList();
+}
+function toggleClaim(id) {
+  if (!ITEM_BY_ID[id]) return;
+  const next = !claimed[id];
+  setClaimed(id, next);
+  if (next) claimed[id] = true; else delete claimed[id];
+  renderStats();
+  renderList();
+  showToast(next ? "수령 완료로 체크했어요" : "수령 완료를 해제했어요");
+}
+function applyTheme(theme, persist) {
+  const t = theme === "light" ? "light" : "dark";
+  document.documentElement.setAttribute("data-theme", t);
+  const btn = document.getElementById("themeBtn");
+  const label = document.getElementById("themeLabel");
+  if (btn) {
+    btn.setAttribute("aria-pressed", t === "light" ? "true" : "false");
+    btn.setAttribute("aria-label", t === "light" ? "다크 모드로 전환" : "라이트 모드로 전환");
+  }
+  if (label) label.textContent = t === "light" ? "라이트" : "다크";
+  if (persist) { try { localStorage.setItem(THEME_KEY, t); } catch (e) {} }
+}
+function initTheme() {
+  let saved = "dark";
+  try { saved = localStorage.getItem(THEME_KEY) === "light" ? "light" : "dark"; } catch (e) {}
+  applyTheme(saved, false);
+  const btn = document.getElementById("themeBtn");
+  if (btn) btn.addEventListener("click", function () {
+    const now = document.documentElement.getAttribute("data-theme") === "light" ? "light" : "dark";
+    applyTheme(now === "light" ? "dark" : "light", true);
+  });
+}
+
+function initApp() {
+  claimed = readClaimedMap();
+
+  const savedCat = readSession(SESSION_CAT_KEY, "all");
+  state.cat = CATS.some(function (c) { return c.id === savedCat; }) ? savedCat : "all";
+  const savedView = readSession(SESSION_VIEW_KEY, "all");
+  state.view = (savedView === "hide" || savedView === "done") ? savedView : "all";
+  state.game = readSession(SESSION_GAME_KEY, "all");
+
+  const metas = document.querySelectorAll('[data-meta="checkedDate"]');
+  for (let i = 0; i < metas.length; i++) metas[i].textContent = META.checkedDate;
+  const foot = document.getElementById("footNote");
+  if (foot) foot.textContent = META.footNote;
+
+  renderChips();
+  renderGameSelect();
+  syncControls();
+  renderStats();
+  renderList();
+
+  const searchEl = document.getElementById("searchInput");
+  if (searchEl) searchEl.addEventListener("input", function () { setState({ query: searchEl.value }); });
+  const clearBtn = document.getElementById("clearBtn");
+  if (clearBtn) clearBtn.addEventListener("click", function () { setState({ query: "" }); if (searchEl) searchEl.focus(); });
+  const chipsEl = document.getElementById("catChips");
+  if (chipsEl) chipsEl.addEventListener("click", function (e) {
+    const btn = e.target && e.target.closest ? e.target.closest("button[data-cat]") : null;
+    if (btn) setState({ cat: btn.getAttribute("data-cat") });
+  });
+  const selEl = document.getElementById("gameSelect");
+  if (selEl) selEl.addEventListener("change", function () { setState({ game: selEl.value }); });
+  const segEl = document.getElementById("viewSeg");
+  if (segEl) segEl.addEventListener("click", function (e) {
+    const btn = e.target && e.target.closest ? e.target.closest("button[data-view]") : null;
+    if (btn) setState({ view: btn.getAttribute("data-view") });
+  });
+  const resetBtn = document.getElementById("resetBtn");
+  if (resetBtn) resetBtn.addEventListener("click", function () { setState({ query: "", cat: "all", game: "all", view: "all" }); });
+  const listEl = document.getElementById("list");
+  if (listEl) {
+    listEl.addEventListener("toggle", function (e) {
+      const d = e.target;
+      if (d && d.matches && d.matches("details.group")) writeSession("loottap:v1:open:" + d.getAttribute("data-game"), d.open ? "1" : "0");
+    }, true);
+    listEl.addEventListener("click", function (e) {
+      const btn = e.target && e.target.closest ? e.target.closest("button[data-action]") : null;
+      if (!btn) return;
+      const action = btn.getAttribute("data-action");
+      const id = btn.getAttribute("data-id");
+      if (action === "claim") {
+        toggleClaim(id);
+      } else if (action === "copy") {
+        const it = ITEM_BY_ID[id];
+        if (!it || !it.code) return;
+        copyText(it.code, function (ok) {
+          if (ok) {
+            btn.classList.add("copied");
+            btn.innerHTML = '<svg class="icon sm" aria-hidden="true"><use href="#i-check"></use></svg><span>복사됨</span>';
+            setTimeout(function () {
+              if (btn.isConnected !== false) {
+                btn.classList.remove("copied");
+                btn.innerHTML = '<svg class="icon sm" aria-hidden="true"><use href="#i-copy"></use></svg><span>복사</span>';
+              }
+            }, 1600);
+            showToast(it.code + " 복사 완료");
+          } else {
+            selectCardCode(btn);
+            showToast("코드를 길게 눌러 복사해 주세요");
+          }
+        });
+      }
+    });
+  }
+  document.addEventListener("visibilitychange", function () {
+    if (!document.hidden) { renderStats(); renderList(); }
+  });
+}
+
+function setData(items, meta) {
+  ITEMS = items.map(normItem);
+  ITEM_META = meta || {};
+  ITEM_BY_ID = {};
+  for (const it of ITEMS) ITEM_BY_ID[it.id] = it;
+}
+
+async function boot() {
+  // 테마는 데이터 로딩과 무관하게 먼저 적용
+  initTheme();
+  let items = FALLBACK_ITEMS, meta = Object.assign({}, FALLBACK_META, { _source: "fallback" });
+  try {
+    const [resItems, resMeta] = await Promise.all([
+      fetch("./data/items.json", { cache: "no-store" }),
+      fetch("./data/meta.json", { cache: "no-store" }).catch(function () { return null; })
+    ]);
+    if (resItems && resItems.ok) {
+      const data = await resItems.json();
+      const arr = Array.isArray(data) ? data : (data && Array.isArray(data.items) ? data.items : null);
+      if (arr && arr.length > 0) {
+        items = arr;
+        meta = Object.assign({}, FALLBACK_META, { _source: "json" });
+        if (resMeta && resMeta.ok) {
+          try { Object.assign(meta, await resMeta.json()); } catch (e) {}
+        }
+        meta._source = "json";
+      }
+    }
+  } catch (e) { /* 오프라인·file:// → 내장 fallback 사용 */ }
+  setData(items, meta);
+  if (typeof document !== "undefined") initApp();
+}
+
+if (typeof document !== "undefined") boot();
+</script>
+</body>
+</html>

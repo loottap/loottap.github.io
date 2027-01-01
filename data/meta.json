@@ -1,0 +1,26 @@
+{
+ "siteName": "루트탭 (LootTap)",
+ "schemaVersion": 1,
+ "updatedAt": "2027-01-01T16:40:00+09:00",
+ "checkedDate": "2027-01-01",
+ "mode": "rules",
+ "generator": "scripts/update_codes.py",
+ "count": 68,
+ "codeCount": 53,
+ "games": [
+  "afkjourney",
+  "baseballgo",
+  "brawlstars",
+  "butcherhero",
+  "clashroyale",
+  "cookierun-kingdom",
+  "eversoul",
+  "genshin",
+  "nikke",
+  "roblox",
+  "starrail",
+  "valorant",
+  "wuwa",
+  "zzz"
+ ]
+}
