@@ -1,7 +1,7 @@
 {
  "siteName": "루트탭 (LootTap)",
  "schemaVersion": 1,
- "updatedAt": "2027-01-01T16:56:40+09:00",
+ "updatedAt": "2027-01-01T22:48:16+09:00",
  "checkedDate": "2027-01-01",
  "mode": "rules",
  "generator": "scripts/update_codes.py",
@@ -24,12 +24,12 @@
   "zzz"
  ],
  "lastRun": {
-  "at": "2027-01-01T16:23:44+09:00",
+  "at": "2027-01-01T22:48:16+09:00",
   "mode": "rules",
   "offline": false,
-  "sourcesOk": 23,
-  "sourcesFailed": 0,
-  "candidates": 252,
+  "sourcesOk": 21,
+  "sourcesFailed": 2,
+  "candidates": 249,
   "added": 0,
   "removed": 0,
   "duplicated": 0
