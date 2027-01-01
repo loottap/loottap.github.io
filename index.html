@@ -195,7 +195,8 @@ a { color: inherit; }
 .urgent-title { margin: 0; display: inline-flex; align-items: center; gap: 7px; font-size: 14.5px; font-weight: 800; letter-spacing: -.02em; }
 .urgent-title .icon { color: var(--red); }
 .urgent-note { font-size: 12px; font-weight: 600; color: var(--quiet); white-space: nowrap; }
-.urgent-row { display: flex; gap: 10px; overflow-x: auto; padding: 2px 2px 8px; min-width: 0; max-width: 100%; scroll-snap-type: x proximity; -webkit-overflow-scrolling: touch; scrollbar-width: thin; }
+.urgent-row { display: flex; gap: 10px; overflow-x: auto; padding: 2px 2px 8px; min-width: 0; max-width: 100%; scroll-snap-type: x proximity; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+.urgent-row::-webkit-scrollbar { display: none; }
 .ucard { flex: 0 0 auto; width: 208px; scroll-snap-align: start; background: var(--card-2); border: 1px solid var(--line); border-radius: 16px; padding: 10px; display: grid; gap: 7px; min-width: 0; }
 .ucard-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; min-width: 0; }
 .u-game { display: inline-flex; align-items: center; gap: 6px; min-width: 0; font-size: 12px; font-weight: 700; color: var(--quiet); }
@@ -527,7 +528,7 @@ a { color: inherit; }
     </div>
     <div class="chips" id="catChips" role="group" aria-label="카테고리 필터"></div>
     <div class="chips-scroll" id="gameChips" role="group" aria-label="게임별 필터"></div>
-    <p class="chip-hint"><svg class="icon" aria-hidden="true"><use href="#i-star"></use></svg>게임 옆 ★ 를 누르면 즐겨찾기한 게임이 맨 앞에 고정돼요.</p>
+    <p class="chip-hint"><svg class="icon" aria-hidden="true"><use href="#i-star"></use></svg>게임 옆 별을 누르면 즐겨찾기한 게임이 맨 앞에 고정돼요.</p>
     <div class="toolbar">
       <div class="seg" id="viewSeg" role="group" aria-label="수령 상태 보기">
         <button type="button" class="seg-btn" data-view="all" aria-pressed="true">전체</button>
