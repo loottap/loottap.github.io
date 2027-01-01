@@ -256,7 +256,7 @@ a { color: inherit; }
   display: inline-flex; align-items: center; padding: 4px 9px; border-radius: 999px;
   background: var(--key-tint); color: var(--key-tint-text); font-size: 12px; font-weight: 800; white-space: nowrap; flex: none;
 }
-.g-badge.code { background: var(--green-bg); color: var(--green); }
+.g-badge.codecnt { background: var(--green-bg); color: var(--green); }
 .g-badge.soon { background: var(--red-bg); color: var(--red); }
 .g-chev { width: 18px; height: 18px; color: var(--quiet); transition: transform .15s ease-out; flex: none; }
 .group[open] > summary .g-chev { transform: rotate(180deg); }
@@ -808,7 +808,7 @@ function groupHTML(g, nowMs, claimedMap) {
   const soonest = g.minMs < Infinity ? ddayInfoFromMs(g.minMs, nowMs) : null;
   const badges = [];
   badges.push('<span class="g-badge">' + g.items.length + "개</span>");
-  if (g.codeCount > 0) badges.push('<span class="g-badge code">코드 ' + g.codeCount + "</span>");
+  if (g.codeCount > 0) badges.push('<span class="g-badge codecnt">코드 ' + g.codeCount + "</span>");
   if (soonest && soonest.days <= 3) badges.push('<span class="g-badge soon">' + (soonest.days === 0 ? "오늘 마감" : "D-" + soonest.days) + "</span>");
   let firstTitle = g.items[0] ? g.items[0].title : "";
   let html = '<details class="group" data-game="' + esc(g.game) + '"' + (savedOpen === "0" ? "" : " open") + ">";
