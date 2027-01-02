@@ -1024,38 +1024,6 @@
   ]
  },
  {
-  "id": "zzz-withcecilia",
-  "game": "zzz",
-  "gameName": "젠레스 존 제로",
-  "category": "gamecode",
-  "cat": "zzz",
-  "title": "3.5 버전 방송 리딤코드 (WITHCECILIA)",
-  "desc": "3.5 특별 방송 공식 리딤코드 · 폴리크롬 300",
-  "host": null,
-  "prize": null,
-  "reward": "폴리크롬 300 · 선임 조사원 기록 2 · W-엔진 에너지 모듈 3 · 데니 30,000",
-  "code": "WITHCECILIA",
-  "codeLabel": "리딤코드",
-  "url": "https://zenless.hoyoverse.com/redemption",
-  "urlLabel": "젠레스 리딤 페이지",
-  "deadline": "2027-01-02T00:59",
-  "expires": "2027-01-02T00:59",
-  "dday": null,
-  "deadlineNote": null,
-  "recurring": null,
-  "status": "active",
-  "note": "3.5 방송 한정 · 2027-01-02 00:59(KST) 만료 · 조기 소진 가능",
-  "sourceUrl": "https://gachafeed.moe/ko/zzz/codes/",
-  "verifiedAt": "2027-01-01",
-  "verifiedDate": "2027-01-01",
-  "checked": "2027-01-01",
-  "tags": [
-   "zzz",
-   "gamecode",
-   "hoyoverse"
-  ]
- },
- {
   "id": "zzz-seasunbringer",
   "game": "zzz",
   "gameName": "젠레스 존 제로",
@@ -1751,38 +1719,6 @@
   "tags": [
    "afkjourney",
    "gamecode"
-  ]
- },
- {
-  "id": "bbgo-2027-newyear",
-  "game": "baseballgo",
-  "gameName": "프로야구GO",
-  "category": "gamecode",
-  "cat": "baseballgo",
-  "title": "2027 새해 기념 쿠폰 (이사만루26_새해기념)",
-  "desc": "네이버 라운지 공식 공지 · 1/1(금) 당일만 입력 가능",
-  "host": null,
-  "prize": null,
-  "reward": "다이아(무료) 5,000 · EP 100,000 · [10강] SP ALLSTAR 선택 선수팩 1장 · CP 100,000 · PP 100,000",
-  "code": "이사만루26_새해기념",
-  "codeLabel": "쿠폰 코드",
-  "url": null,
-  "urlLabel": null,
-  "deadline": "2027-01-01",
-  "expires": "2027-01-01",
-  "dday": null,
-  "deadlineNote": null,
-  "recurring": null,
-  "status": "active",
-  "note": "1/1(금) 당일만 입력 가능 · 옵션 > 계정에서 입력",
-  "sourceUrl": "https://codedropkr.com/guide/baseball-go-2026/",
-  "verifiedAt": "2027-01-01",
-  "verifiedDate": "2027-01-01",
-  "checked": "2027-01-01",
-  "tags": [
-   "baseballgo",
-   "gamecode",
-   "daily"
   ]
  },
  {
